@@ -32,9 +32,7 @@ function appOrigin(req) {
   const host = String(req.headers.host || "");
   let hostname = "";
   try { hostname = new URL(`http://${host}`).hostname.replace(/^\[|\]$/g, "").toLowerCase(); } catch (_) {}
-  if (!["localhost", "127.0.0.1", "::1"].includes(hostname)) {
-    throw new Error("APP_ORIGIN must be set outside localhost");
-  }
+  // Demo: served from this computer, so any host it's reached by (localhost or a LAN address) is fine.
   return `http://${host}`;
 }
 
@@ -166,9 +164,7 @@ async function complete(req, query) {
 
 function signingSecret(req) {
   if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
-  if (!appOrigin(req).startsWith("http://localhost") && !appOrigin(req).startsWith("http://127.0.0.1")) {
-    throw new Error("SESSION_SECRET must be set outside localhost");
-  }
+  // Demo: a fresh random secret each time the server starts, so a restart signs everyone out.
   return ephemeralSecret;
 }
 
@@ -213,4 +209,4 @@ function clearCookie(req) {
   return `${COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`;
 }
 
-module.exports = { configured, begin, complete, sessionEmail, sessionName, clearCookie, verifyIdToken, safeReturnTo };
+module.exports = { configured, begin, complete, sessionEmail, sessionName, sessionCookie, clearCookie, verifyIdToken, safeReturnTo };

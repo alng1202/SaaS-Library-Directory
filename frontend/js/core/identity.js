@@ -28,12 +28,11 @@ function approvalBadge(v){const state=approvalState(v);const label=state==='yes'
 // (e.g. some browsers disable it for file:// pages). localStorage is just a nicety for persistence.
 let DEV_IDENTITY;
 try{ DEV_IDENTITY=JSON.parse(localStorage.getItem('appdir-devauth-v2')||'null'); }catch(e){ DEV_IDENTITY=null; }
-// Demo: the first visit starts signed in as the demo admin.
-if(!DEV_IDENTITY) DEV_IDENTITY={email:'admin@northwind.example'};
 function devAuth(){ return DEV_IDENTITY; }
 function setDevAuth(o){ DEV_IDENTITY=o; try{localStorage.setItem('appdir-devauth-v2',JSON.stringify(o));}catch(e){} }
-// Demo build: the simulated sign-in is always on, on any host (localhost or a LAN address).
-const isLocalDemo=()=>true;
+// Demo build: people sign in on the sign-in screen with a demo account (POST /auth/demo-login),
+// which sets the same session cookie Google sign-in does. The simulated-identity bar is off.
+const isLocalDemo=()=>false;
 // Demo build: always the simulated sign-in; there is no real (Prod) sign-in to switch to.
 let demoMode='dev';
 function isDemoDev(){return isLocalDemo()&&demoMode==='dev';}
@@ -74,13 +73,39 @@ async function fetchMe(){
  */
 function showLoginPage(){
   document.body.classList.add('login-only');
-  const btn=$('#googleSignInBtn'); if(!btn) return;
-  btn.onclick=()=>{
-    // Demo: no Google account behind this; sign straight back in as the demo admin.
-    if(isDemoDev()){ setDevAuth({email:'admin@northwind.example'}); refreshMe(); return; }
-    btn.disabled=true;
-    btn.textContent='Signing in…';
-    location.href=`/auth/google?returnTo=${encodeURIComponent(location.pathname+location.search)}`;
+  const form=$('#demoLoginForm'),btn=$('#googleSignInBtn'),err=$('#demoLoginErr');
+  if(!form||!btn) return;
+  const email=$('#demoEmail'),password=$('#demoPassword');
+  // The demo accounts, listed under the form; clicking one fills it in.
+  const listEl=$('#demoAccountList');
+  if(listEl&&!listEl.dataset.loaded){
+    listEl.dataset.loaded='1';
+    fetch('/auth/demo-accounts').then(r=>r.json()).then(({accounts})=>{
+      listEl.innerHTML=(accounts||[]).map((a,i)=>`<button type="button" class="demo-account" data-i="${i}">
+        <b>${esc(a.label)}</b><span class="who">${esc(a.email)} &middot; ${esc(a.password)}</span><span class="what">${esc(a.note)}</span></button>`).join('');
+      listEl.querySelectorAll('.demo-account').forEach(b=>b.onclick=()=>{
+        const a=accounts[+b.dataset.i]; email.value=a.email; password.value=a.password; err.hidden=true; btn.focus();
+      });
+    }).catch(()=>{});
+  }
+  setTimeout(()=>{ if(!email.value) email.focus(); },0);
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    err.hidden=true;
+    if(!email.value.trim()||!password.value){ err.textContent='Enter your email and password.'; err.hidden=false; return; }
+    btn.disabled=true; btn.querySelector('span').textContent='Signing in…';
+    try{
+      const r=await fetch('/auth/demo-login',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({email:email.value.trim(),password:password.value})});
+      const body=await r.json().catch(()=>({}));
+      if(!r.ok) throw new Error(body.error||`Sign-in failed (${r.status})`);
+      password.value='';
+      await refreshMe();
+    }catch(x){
+      err.textContent=x.message||String(x); err.hidden=false; password.select();
+    }finally{
+      btn.disabled=false; btn.querySelector('span').textContent='Sign in';
+    }
   };
 }
 function hideLoginPage(){ document.body.classList.remove('login-only'); }
@@ -89,7 +114,7 @@ function renderWhoami(){
   const signIn=`/auth/google?returnTo=${encodeURIComponent(location.pathname+location.search)}`;
   if(ME.email){
     whoamiEl.style.display='';
-    whoamiEl.innerHTML=`<span class="email">${esc(ME.email)}</span><span class="rolebadge ${isAdmin()?'admin':'user'}">${isAdmin()?'Admin':'End user'}</span>`;
+    whoamiEl.innerHTML=`<span class="email">${esc(ME.email)}</span><span class="rolebadge ${isAdmin()?'admin':'user'}">${isAdmin()?'Admin':ME.role==='blocked'?'No access':'End user'}</span>`;
     authActionEl.innerHTML=`<button type="button" class="btn ghost auth-action" id="headerSignOut">Sign out</button>`;
     $('#headerSignOut').onclick=()=>{
       if(isDemoDev()){ setDevAuth({}); refreshMe(); return; }
@@ -186,18 +211,28 @@ async function refreshMe(){
   applyRole();
   await gateAndLoad();
 }
-function renderDevBar(){
+// Demo quick switch: one click signs in as another demo account, through the same
+// /auth/demo-login the sign-in form uses, so both end in the same kind of session.
+let DEMO_ACCOUNTS=null;
+async function demoAccounts(){
+  if(!DEMO_ACCOUNTS) DEMO_ACCOUNTS=await fetch('/auth/demo-accounts').then(r=>r.json()).then(b=>b.accounts||[]).catch(()=>[]);
+  return DEMO_ACCOUNTS;
+}
+async function demoSwitchTo(account){
+  const r=await fetch('/auth/demo-login',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email:account.email,password:account.password})});
+  if(r.ok) await refreshMe();
+}
+async function renderDevBar(){
   const bar=$('#devbar'); if(!bar) return;
-  if(!isDemoDev()){ bar.style.display='none'; return; }
+  if(!ME.email){ bar.style.display='none'; return; }
+  const accounts=await demoAccounts();
+  if(!accounts.length){ bar.style.display='none'; return; }
   bar.style.display='';
-  const d=devAuth()||{};
-  bar.innerHTML=`<span class="devtag">DEMO SIGN-IN</span>
-    <span class="devwho">simulating <b>${esc(ME.email||'—')}</b> &middot; ${esc(ME.role)}</span>
-    <button class="btn ghost" data-email="admin@northwind.example">Admin</button>
-    <button class="btn ghost" data-email="priya.shah@northwind.example">End user</button>
-    <button class="btn ghost" data-email="visitor@example.com">Outsider (blocked)</button>
-    <input id="devEmail" placeholder="or type any @northwind.example email" value="${esc((d&&d.email)||'')}">
-    <button class="btn ghost" id="devGo">Check</button>`;
-  bar.querySelectorAll('button[data-email]').forEach(b=>b.onclick=()=>{ setDevAuth({email:b.getAttribute('data-email')}); refreshMe(); });
-  const go=$('#devGo'); if(go) go.onclick=()=>{ const em=$('#devEmail').value.trim(); if(!em)return; setDevAuth({email:em}); refreshMe(); };
+  const role=ME.role==='admin'?'admin':ME.role==='blocked'?'no access':'end user';
+  bar.innerHTML=`<span class="devtag">DEMO</span>
+    <span class="devwho">signed in as <b>${esc(ME.email)}</b> &middot; ${esc(role)}</span>
+    <span class="devwho">Switch to:</span>
+    ${accounts.map((a,i)=>`<button class="btn ghost${a.email===ME.email?' on':''}" data-i="${i}"${a.email===ME.email?' disabled':''}>${esc(a.label)}</button>`).join('')}`;
+  bar.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{ b.disabled=true; demoSwitchTo(accounts[+b.dataset.i]); });
 }

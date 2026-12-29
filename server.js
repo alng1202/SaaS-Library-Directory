@@ -12,8 +12,8 @@
  * mode still exists in index.html for local/preview use only — see CONFIG in index.html.)
  */
 require("./load-env");   // populate process.env from .env.local (must be first)
-// Demo: sign-in is simulated (pick a person in the bar at the top of the page). No Google account.
-if (process.env.ALLOW_DEV_AUTH === undefined) process.env.ALLOW_DEV_AUTH = "true";
+// Demo: people sign in with the demo accounts in api/auth/demo-accounts.js instead of Google.
+const demoAccounts = require("./api/auth/demo-accounts");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -93,6 +93,27 @@ const server = http.createServer((req, res) => {
       "Access-Control-Allow-Headers": "Content-Type, x-dev-user, x-dev-role, x-dev-mode, x-webhook-secret"
     });
     res.end();
+    return;
+  }
+
+  // --- Demo sign-in: email + password checked against the demo accounts ------
+  if (req.method === "GET" && requestUrl.pathname === "/auth/demo-accounts") {
+    send(res, 200, "application/json", JSON.stringify({ accounts: demoAccounts.publicAccounts() }));
+    return;
+  }
+  if (req.method === "POST" && requestUrl.pathname === "/auth/demo-login") {
+    readJsonBody(req, (err, body) => {
+      if (err) return send(res, 400, "application/json", JSON.stringify({ error: "invalid JSON body" }));
+      const account = demoAccounts.checkLogin(body.email, body.password);
+      if (!account) {
+        console.log(`[AUTH] demo sign-in failed for ${String(body.email || "(none)").slice(0, 80)}`);
+        // A short pause, like a real login, so guessing is slow.
+        return setTimeout(() => send(res, 401, "application/json", JSON.stringify({ error: "That email and password don't match a demo account." })), 400);
+      }
+      console.log(`[AUTH] demo sign-in: ${account.email}`);
+      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store", "Set-Cookie": googleOAuth.sessionCookie(req, account.email, account.name) });
+      res.end(JSON.stringify({ ok: true }));
+    });
     return;
   }
 

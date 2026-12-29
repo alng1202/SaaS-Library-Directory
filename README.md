@@ -64,18 +64,24 @@ server prints when it starts, e.g. `http://192.168.1.20:3000`.
 with Google Chrome, on any of the three systems, when Chrome is installed. Without Chrome, those
 pages are read as plain HTML.
 
-## Switching users
+## Signing in
 
-The bar at the top of the page simulates sign-in:
+The app opens on a sign-in screen. Use one of the demo accounts (they're also listed on the
+screen; click one to fill it in):
 
-| Button             | Signs in as                    | Sees                                              |
-|--------------------|--------------------------------|---------------------------------------------------|
-| Admin              | admin@northwind.example        | Directory plus the Admin view (dashboard, review queues, contracts, activity log, snapshots) |
-| End user           | priya.shah@northwind.example   | The directory, and request software / My requests |
-| Outsider (blocked) | visitor@example.com            | The access-denied screen                          |
+| Account  | Email                          | Password   | Sees                                              |
+|----------|--------------------------------|------------|---------------------------------------------------|
+| Admin    | admin@northwind.example        | `admin123` | Directory plus the Admin view (dashboard, review queues, contracts, activity log, snapshots) |
+| End user | priya.shah@northwind.example   | `user123`  | The directory, and request software / My requests |
+| Outsider | visitor@example.com            | `guest123` | The "Access restricted" screen: a valid login that isn't in a group with access |
 
-Any `@northwind.example` address you type is an end user. To make more admins, start the server with
-`DEMO_ADMINS=admin@northwind.example,jordan.lee@northwind.example npm start`.
+A wrong password is rejected, as in a real login. Once signed in, the **DEMO** bar at the top
+switches to another account in one click, and **Sign out** returns to the sign-in screen. Sessions
+last 8 hours, and restarting the server signs everyone out.
+
+The accounts live in `api/auth/demo-accounts.js`. Who is an admin is decided separately, from the
+email, in `api/auth/groups-core.js`, the same way production asks Google Groups. These are made-up
+demo passwords; don't reuse real ones there.
 
 ## Things to try
 
@@ -95,7 +101,7 @@ local stand-in with the same interface, so the rest of the code is unchanged:
 | Production                     | Demo                                                         |
 |--------------------------------|--------------------------------------------------------------|
 | BigQuery                       | SQLite file `data/demo.db` (Node's built-in `node:sqlite`); `api/bigquery/bq-core.js` translates the BigQuery SQL |
-| Google sign-in + Google Groups | Simulated sign-in bar; roles by email (`api/auth/groups-core.js`) |
+| Google sign-in + Google Groups | Email + password demo accounts with the same signed session cookie; roles by email (`api/auth/groups-core.js`) |
 | Google Admin directory         | A fixed list of fictional people (`api/auth/directory-core.js`) |
 | Gmail notifications            | Written to `data/outbox.log` and printed in the terminal     |
 | Cloud Storage (snapshots)      | Files under `data/storage/`                                  |
