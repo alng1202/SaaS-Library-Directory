@@ -651,7 +651,7 @@ function withoutAppName(text, ...names) {
       else if ((m = rest.match(/^\s+([a-z]+s)\b/))) s = index === 0 ? capitalize(rest.trimStart()) : "It" + rest;
     }
     s = s.replace(new RegExp("\\b" + fullRe + "['’]s\\b", "g"), "its")
-      .replace(new RegExp("\\b" + fullRe + "\\b(?!\\s+[A-Z0-9])", "g"), "it");
+      .replace(new RegExp("\\b" + fullRe + "\\b(?!\\s+[A-Z0-9]|[.\\-]\\w)", "g"), "it");
     return capitalize(s.trim());
   }).filter(Boolean).join(" ");
 }

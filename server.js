@@ -14,6 +14,7 @@
 require("./load-env");   // populate process.env from .env.local (must be first)
 // Demo: people sign in with the demo accounts in api/auth/demo-accounts.js instead of Google.
 const demoAccounts = require("./api/auth/demo-accounts");
+const importJobs = require("./api/import/import-jobs");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -318,6 +319,28 @@ const server = http.createServer((req, res) => {
     }).catch(e => send(res, 502, "application/json", JSON.stringify({ error: String(e.message || e) })));
     return;
   }
+  // --- Bulk import of an app list (admins only): start, poll, cancel, undo -------
+  if (requestUrl.pathname === "/api/import/jobs" || requestUrl.pathname.startsWith("/api/import/jobs/")) {
+    const json = (status, body) => send(res, status, "application/json", JSON.stringify(body));
+    const fail = e => json(e.status || 500, { error: String(e.message || e) });
+    const [, , , , id, verb] = requestUrl.pathname.split("/");   // /api/import/jobs/:id/:verb
+    meFromReq(req).then(me => {
+      if (me.role !== "admin") return json(403, { error: `this requires membership in ${ADMIN_GROUP}` });
+      if (req.method === "GET" && !id) return json(200, { job: importJobs.latestJob(), maxItems: importJobs.MAX_ITEMS });
+      if (req.method === "GET" && id && !verb) return json(200, { job: importJobs.getJob(id) });
+      if (req.method === "POST" && !id) {
+        return readJsonBody(req, (err, body) => {
+          if (err) return json(400, { error: "invalid JSON body" });
+          importJobs.startImport(body || {}, me).then(job => json(200, { job })).catch(fail);
+        });
+      }
+      if (req.method === "POST" && id && verb === "cancel") return json(200, { job: importJobs.cancelJob(id) });
+      if (req.method === "POST" && id && verb === "undo") return importJobs.undoJob(id, me).then(job => json(200, { job })).catch(fail);
+      json(404, { error: "not found" });
+    }).catch(fail);
+    return;
+  }
+
   // WRITE (create): itops admins only — role is re-checked on the SERVER, not trusted from the client.
   if (req.method === "POST" && req.url === "/api/apps") {
     let body = "";
@@ -628,7 +651,7 @@ const server = http.createServer((req, res) => {
   // --- Serve the app ---
   // Must list every client route in ROUTES (index.html), or a deep link / refresh on one 404s
   // even though in-app navigation to it works.
-  if (req.method === "GET" && ["/", "/index.html", "/dashboard", "/my-requests", "/entities", "/categories", "/vendors", "/folders", "/activity", "/snapshots", "/snapshots/apps", "/snapshots/actions", "/pending", "/contracts"].includes(pagePath)) {
+  if (req.method === "GET" && ["/", "/index.html", "/dashboard", "/my-requests", "/entities", "/categories", "/vendors", "/folders", "/activity", "/snapshots", "/snapshots/apps", "/snapshots/actions", "/pending", "/contracts", "/requests", "/import"].includes(pagePath)) {
     if (HTML) send(res, 200, "text/html; charset=utf-8", HTML);
     else {
       let page;

@@ -1,0 +1,39 @@
+/* Import apps (admin): the list form, the progress bar and the results table. */
+  .imp-card{background:var(--card,var(--chip));border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px}
+  .imp-label{display:block;font-size:13px;font-weight:650;margin:0 0 8px}
+  .imp-label span{font-weight:400;color:var(--muted)}
+  #impText{width:100%;box-sizing:border-box;min-height:180px;padding:12px;border-radius:9px;border:1px solid var(--line);
+    background:var(--bg);color:var(--text);font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;outline:none}
+  #impText:focus{border-color:var(--accent)}
+  .imp-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+  .imp-file{cursor:pointer}
+  .imp-hint{font-size:12.5px;color:var(--muted)}
+  .imp-options label{font-size:13px;font-weight:600}
+  .imp-options select{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+  .imp-notes{margin:14px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .imp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .imp-progress-head,.imp-progress-foot{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+  .imp-progress-head span{color:var(--muted)}
+  .imp-progress-foot{margin-top:8px;color:var(--muted);font-size:12.5px}
+  .imp-progress-foot span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .imp-bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:10px}
+  .imp-bar-fill{height:100%;border-radius:999px;background:var(--accent);transition:width .6s ease}
+  .imp-bar-fill.pulse{animation:impPulse 1.2s ease-in-out infinite}
+  @keyframes impPulse{50%{opacity:.55}}
+  @media (prefers-reduced-motion:reduce){.imp-bar-fill{transition:none}.imp-bar-fill.pulse{animation:none}}
+  .imp-summary h3{margin:0 0 4px;font-size:17px}
+  .imp-summary p{margin:0;color:var(--muted);font-size:13.5px}
+  .imp-summary.muted h3{color:var(--muted)}
+  .imp-groups{margin-top:14px}
+  .imp-groups ul{margin:0;padding:0;list-style:none;font-size:13px;line-height:2}
+  .imp-folder{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--line);margin-right:6px}
+  .imp-table-wrap{overflow-x:auto}
+  .imp-table{width:100%;border-collapse:collapse;font-size:13px}
+  .imp-table th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:650;padding:6px 10px;border-bottom:1px solid var(--line)}
+  .imp-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .imp-table tr:last-child td{border-bottom:none}
+  .imp-table tr.undone td{opacity:.45;text-decoration:line-through}
+  .imp-desc{color:var(--muted);min-width:240px}
+  .imp-note{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .imp-others{margin:12px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.8}
+  .imp-others li.bad{color:var(--no-fg,#b42318)}

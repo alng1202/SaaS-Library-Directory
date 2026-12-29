@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="frontend/css/request-list.css">
 <link rel="stylesheet" href="frontend/css/contracts-and-activity.css">
 <link rel="stylesheet" href="frontend/css/snapshots.css">
+<link rel="stylesheet" href="frontend/css/import-apps.css">
 <link rel="stylesheet" href="frontend/css/request-views.css">
 <link rel="stylesheet" href="frontend/css/sign-in.css">
 <link rel="stylesheet" href="frontend/css/app-shell.css">
@@ -58,6 +59,7 @@
         <button class="side-link" type="button" data-nav-route="pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="side-link-copy">Pending apps</span><span class="side-count" id="pendingCount" hidden></span></button>
         <button class="side-link" type="button" data-nav-route="requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="side-link-copy">Requests</span></button>
         <button class="side-link" id="addBtn" type="button" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg><span class="side-link-copy">Add app</span></button>
+        <button class="side-link" type="button" data-nav-route="import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span class="side-link-copy">Import apps</span></button>
         <button class="side-link" type="button" data-nav-route="contracts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 13h6M9 17h4"/></svg><span class="side-link-copy">Contracts</span></button>
         <div class="side-group" id="manageGroup">
           <button class="side-link side-group-toggle" id="manageToggle" type="button" aria-expanded="false" aria-controls="manageLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="side-link-copy">Manage</span><svg class="side-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -168,6 +170,7 @@
   <div id="requestsView" style="display:none"></div>
   <div id="entitiesView" style="display:none"></div>
   <div id="categoriesView" style="display:none"></div>
+  <div id="importView" style="display:none"></div>
   <div id="foldersView" style="display:none"></div>
   <div id="activityView" style="display:none"></div>
   <div id="snapshotsView" style="display:none"></div>
@@ -224,6 +227,7 @@
 <script src="frontend/js/admin/snapshots-page.js"></script>
 <script src="frontend/js/admin/entities-page.js"></script>
 <script src="frontend/js/admin/categories.js"></script>
+<script src="frontend/js/admin/import-apps.js"></script>
 <script src="frontend/js/admin/vendors.js"></script>
 <script src="frontend/js/core/boot.js"></script>
 <div id="loginPage">

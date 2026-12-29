@@ -117,8 +117,46 @@ demo passwords; don't reuse real ones there.
   The end user sees the decision on **My requests**.
 - **Add app** (Admin view): paste a vendor URL and press **Generate** to fill in the description,
   category and pricing from the vendor's website.
+- **Import apps** (Admin view): paste or upload a list of apps to see how the directory would look
+  with them. See [Importing a list of apps](#importing-a-list-of-apps).
 - **Snapshots** (Admin view): export the directory as Excel, CSV or PDF.
 - **Activity log**: every admin change is recorded.
+
+## Importing a list of apps
+
+Sign in as the admin and open **Import apps** in the sidebar. Put one app on each line. A website
+after a comma is optional:
+
+```
+Trello
+Microsoft Teams, teams.microsoft.com
+Figma, figma.com
+```
+
+You can also upload a `.csv` or `.txt` file. A header row such as `name,url` is fine. The limit is
+200 apps per import.
+
+For each app, the import:
+
+- finds the website if you didn't give one
+- writes the description and picks the category from the site, or from public sources if the site
+  can't be read
+- works out the vendor (for example, Trello → Atlassian)
+- skips apps already in the directory
+
+When the list is done, apps from the same vendor are grouped into that vendor's folder, together
+with any apps already in it. A progress bar shows how many apps are done and roughly how long is
+left. The estimate is based on how fast the apps so far took, usually a few seconds each.
+
+You can **Cancel** partway through. **Undo this import** removes every app the import added and
+puts moved apps back where they were.
+
+Tips:
+
+- Use full product names ("Microsoft Teams", not "Teams"), or add the website, for names that mean
+  more than one thing.
+- Descriptions are generated, so check them. Any app can be fixed with **Edit app**.
+- The import needs an internet connection to read vendor sites.
 
 ## What the demo replaces
 

@@ -17,7 +17,7 @@ const closedWhileSearching=new Set();
 let loadRun=0, identityRun=0;
 
 // Lightweight URL state: one HTML app, with refreshable/bookmarkable views.
-const ROUTES={dashboard:'/dashboard','my-requests':'/my-requests',entities:'/entities',categories:'/categories',folders:'/vendors',activity:'/activity',snapshots:'/snapshots',pending:'/pending',contracts:'/contracts',requests:'/requests',home:'/'};
+const ROUTES={dashboard:'/dashboard','my-requests':'/my-requests',entities:'/entities',categories:'/categories',folders:'/vendors',activity:'/activity',snapshots:'/snapshots',pending:'/pending',contracts:'/contracts',requests:'/requests',import:'/import',home:'/'};
 // Manage vendors used to live at /folders; old links and bookmarks land on /vendors.
 if(location.pathname.replace(/\/+$/,'')==='/folders') history.replaceState(history.state,'','/vendors'+location.search+location.hash);
 function routeName(){const p=location.pathname.replace(/\/+$/,'')||'/';return Object.keys(ROUTES).find(k=>ROUTES[k]===p)||(snapKindFromPath()?'snapshots':'home');}
@@ -29,12 +29,12 @@ function routePath(name){return ROUTES[name]||'/';}
 // so the search box, filter bar and dashboard are all irrelevant while it is open.
 const isRequestRoute=name=>name==='my-requests';
 // Routes that replace the directory entirely rather than filtering it.
-const isFullPageRoute=name=>isRequestRoute(name)||name==='entities'||name==='categories'||name==='folders'||name==='activity'||name==='snapshots'||name==='pending'||name==='contracts'||name==='requests';
+const isFullPageRoute=name=>isRequestRoute(name)||name==='entities'||name==='categories'||name==='folders'||name==='activity'||name==='snapshots'||name==='pending'||name==='contracts'||name==='requests'||name==='import';
 // The admin side of the product: the dashboard and the tools it links to. Being on one of these
 // is what puts an admin in admin POV (see isAdminView) — `/` is the end-user directory for
 // everybody, admins included. /my-requests is deliberately not here: tracking your own requests
 // is something every signed-in person does.
-const ADMIN_ROUTES=['dashboard','pending','requests','contracts','entities','categories','folders','activity','snapshots'];
+const ADMIN_ROUTES=['dashboard','pending','requests','contracts','entities','categories','folders','activity','snapshots','import'];
 const ROUTE_META={
   home:['Workspace','App directory'],
   dashboard:['Administration','Dashboard'],
@@ -46,7 +46,8 @@ const ROUTE_META={
   categories:['Administration','Manage categories'],
   folders:['Administration','Manage vendors'],
   activity:['Administration','Activity log'],
-  snapshots:['Administration','Snapshots']
+  snapshots:['Administration','Snapshots'],
+  import:['Administration','Import apps']
 };
 const MANAGE_ROUTES=['entities','categories','folders'];
 function syncManageGroup(route,open){
@@ -88,6 +89,7 @@ function syncRouteState(){
   $('#pendingView').style.display=route==='pending'?'':'none';
   $('#adminRequestsView').style.display=route==='requests'?'':'none';
   $('#contractsView').style.display=route==='contracts'?'':'none';
+  $('#importView').style.display=route==='import'?'':'none';
   if(isRequestRoute(route)){empty.style.display='none';renderRequests();}
   else if(route==='entities'){empty.style.display='none';renderEntitiesAdmin();}
   else if(route==='categories'){empty.style.display='none';renderCategoriesAdmin();}
@@ -97,6 +99,7 @@ function syncRouteState(){
   else if(route==='pending'){empty.style.display='none';renderPendingAdmin();}
   else if(route==='requests'){empty.style.display='none';renderAdminRequests();}
   else if(route==='contracts'){empty.style.display='none';renderContractsAdmin();}
+  else if(route==='import'){empty.style.display='none';openImportApps();}
 
   // The dashboard is its own route now, not what an admin gets instead of the directory. The point
   // of this site is to be usable by the people asking for software, and an admin arriving on a queue
