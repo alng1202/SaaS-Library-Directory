@@ -47,7 +47,34 @@ Then open **http://localhost:3000**. (`Start Demo.command` is a Mac script and d
 |---|---|---|---|
 | Use another port | `PORT=8080 npm start` | `$env:PORT=8080; npm start` | `set PORT=8080 && npm start` |
 | Reset the sample data | `npm run reset` | `npm run reset` | `npm run reset` |
-| Stop the server | `Ctrl+C` | `Ctrl+C` | `Ctrl+C` |
+| Stop the server | `Ctrl+C` | `Ctrl+C` | `Ctrl+C` (see [Stop it](#stop-it)) |
+
+### Stop it
+
+The server keeps running, using memory and port 3000, until you stop it. It doesn't install a
+background service or start on its own after a reboot, so once it's stopped it uses nothing.
+
+**Normal way:** click the window it's running in (Terminal, PowerShell or Command Prompt) and press
+**Ctrl+C**. You're back at the prompt when it has stopped. Closing that window also stops it (macOS
+Terminal asks first; choose **Terminate**).
+
+**If you've lost the window**, stop whatever is using port 3000 (use your port if you changed it):
+
+- **macOS / Linux** (Terminal):
+  ```bash
+  kill $(lsof -ti tcp:3000 -sTCP:LISTEN)
+  ```
+- **Windows** (PowerShell):
+  ```powershell
+  Stop-Process -Id (Get-NetTCPConnection -LocalPort 3000 -State Listen).OwningProcess
+  ```
+  Or open **Task Manager** (Ctrl+Shift+Esc), find **Node.js JavaScript Runtime**, and choose **End task**.
+
+These stop the program on that port, so check that nothing else of yours uses it.
+
+Stopping doesn't delete anything: your changes stay in `data/` for next time (`npm run reset` clears
+them). Changes to the server code (`server.js`, `api/`) only take effect after a stop and start;
+changes to the page (`index.html`, `frontend/`) show up on a browser reload.
 
 ### Show it on another device
 
