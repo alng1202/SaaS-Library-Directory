@@ -7,20 +7,62 @@ own computer with made-up sample data. It needs no cloud account, API keys or in
 
 ## Run it
 
-You need **Node.js 22.13 or newer** (check with `node -v`; get it from nodejs.org).
+Works on macOS, Windows and Linux. You need **Node.js 22.13 or newer** (check with `node -v`;
+get the LTS installer from [nodejs.org](https://nodejs.org)). The sample data is created the first
+time it starts.
+
+Get the code with `git clone https://github.com/alng1202/SaaS-Library-Directory.git`, or on GitHub
+click **Code → Download ZIP** and unzip it.
+
+### macOS
+
+Double-click **`Start Demo.command`**. It installs what it needs, starts the server and opens your
+browser. (The first time, macOS may say it can't verify the file: right-click it, choose **Open**,
+then **Open** again.)
+
+Or, in Terminal, from the project folder:
 
 ```bash
 npm install
 npm start
 ```
 
-Then open **http://localhost:3000**. On a Mac you can instead double-click **`Start Demo.command`**.
+Then open **http://localhost:3000**.
 
-To use another port: `PORT=8080 npm start`.
+### Windows
 
-To show it on another device on the same Wi-Fi (a phone, a second laptop), open the
-"On your network" address the server prints when it starts, e.g. `http://192.168.1.20:3000`.
-Your computer may ask once whether to allow incoming connections for Node; say yes.
+Open **PowerShell** or **Command Prompt** in the project folder (in File Explorer, click the
+address bar, type `powershell` and press Enter), then run:
+
+```powershell
+npm install
+npm start
+```
+
+Then open **http://localhost:3000**. (`Start Demo.command` is a Mac script and does nothing on Windows.)
+
+### Options
+
+| | macOS / Linux | Windows PowerShell | Windows Command Prompt |
+|---|---|---|---|
+| Use another port | `PORT=8080 npm start` | `$env:PORT=8080; npm start` | `set PORT=8080 && npm start` |
+| Reset the sample data | `npm run reset` | `npm run reset` | `npm run reset` |
+| Stop the server | `Ctrl+C` | `Ctrl+C` | `Ctrl+C` |
+
+### Show it on another device
+
+To open it on a phone or second laptop on the same Wi-Fi, use the "On your network" address the
+server prints when it starts, e.g. `http://192.168.1.20:3000`.
+
+- **macOS** asks once whether to allow incoming connections for Node: choose **Allow**.
+- **Windows** shows a **Windows Defender Firewall** prompt for Node.js: tick **Private networks**
+  and choose **Allow access**.
+
+### Pricing pages
+
+**Generate** in Add app reads vendor websites. Pages that build their prices with JavaScript are read
+with Google Chrome, on any of the three systems, when Chrome is installed. Without Chrome, those
+pages are read as plain HTML.
 
 ## Switching users
 
