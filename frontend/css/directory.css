@@ -1,0 +1,164 @@
+  /* Directory toolbar: a view switch, then one row of search + Filters + Sort, then chips for
+     whatever is filtered. Eight dropdowns in a row wrapped onto three lines; this stays on one. */
+  .view-switch{display:inline-flex;gap:4px;align-self:flex-start;padding:3px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+  .vs-btn{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:0;border-radius:9px;background:none;cursor:pointer;
+    font:inherit;font-size:13.5px;font-weight:550;color:var(--muted)}
+  .vs-btn:hover{color:var(--text)}
+  .vs-btn[aria-pressed="true"]{background:var(--appr-bg);color:var(--accent)}
+  .vs-count{font-weight:500;font-size:12.5px;opacity:.85}
+  .vs-count:empty{display:none}
+  .toolbar{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .tool-group{display:flex;gap:10px;align-items:stretch}
+  .search{position:relative;flex:1 1 320px;min-width:0}
+  .search input{width:100%;height:44px;padding:0 16px 0 44px;font-size:16px;color:var(--text);
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;outline:none}
+  .search input:focus{border-color:var(--accent)}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.5}
+  .tool-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;cursor:pointer;
+    font:inherit;font-size:14px;font-weight:550;color:var(--text);background:var(--panel);border:1px solid var(--line)}
+  .tool-btn:hover,.tool-btn[aria-expanded="true"]{border-color:var(--accent)}
+  .filter-n{min-width:20px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:600;text-align:center;
+    background:var(--appr-bg);color:var(--accent)}
+  .filter-n:empty{display:none}
+  .filter-wrap{position:relative}
+  .filter-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:30;width:320px;max-width:calc(100vw - 32px);
+    display:grid;gap:10px;padding:14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .filter-panel[hidden]{display:none}
+  .fp-field{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+  .fp-field[hidden]{display:none}
+  .fp-field select{max-width:none;width:100%}
+  .sort-ctl{display:flex;gap:6px;align-items:stretch}
+  .sort-ctl select{height:44px;max-width:170px;border-radius:12px}
+  .sort-ctl .dir{min-height:44px;border-radius:12px;white-space:nowrap}
+  .filter-chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .filter-chips[hidden]{display:none}
+  .chips{display:contents}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 11px;border-radius:999px;font:inherit;font-size:13px;
+    color:var(--text);background:var(--panel);border:1px solid var(--line);cursor:pointer}
+  .chip:hover{border-color:var(--accent)}
+  .chip b{font-weight:550;color:var(--muted)}
+  .chip .x{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;color:var(--muted);font-size:14px;line-height:1}
+  .chip:hover .x{background:var(--appr-bg);color:var(--accent)}
+  .chip.warn{border-color:var(--warn);background:var(--warn-bg);color:var(--warn-fg)}
+  .chips-clear{background:none;border:0;padding:4px 6px;font:inherit;font-size:13px;color:var(--accent);cursor:pointer}
+  .chips-clear:hover{text-decoration:underline}
+  .acct-btn{display:none}
+  @media(max-width:600px){.tool-group{flex:1 1 100%}.filter-wrap,.sort-ctl{flex:1}.tool-btn{width:100%;justify-content:center}
+    .sort-ctl select{flex:1;max-width:none}.filter-panel{left:0;right:auto}}
+  select{appearance:none;background:var(--panel);color:var(--text);border:1px solid var(--line);
+    border-radius:10px;padding:9px 30px 9px 12px;font-size:14px;cursor:pointer;max-width:200px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%239aa3b2' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center}
+  /* Sort now lives on its own right-aligned line, so it no longer needs pushing. */
+  /* min-height + line-height so these match the 36px selects beside them — the ⚠ glyph in
+     "Stale InfoSec" was stretching its line box to 41px and breaking the row's baseline. */
+  .clear,.dir,.toggle{background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;
+    padding:0 12px;min-height:36px;line-height:1.15;font-size:14px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px}
+  .clear:hover,.dir:hover,.toggle:hover{color:var(--text);border-color:var(--accent)}
+  .toggle.on{border-color:var(--warn);color:var(--warn-fg);background:var(--warn-bg)}
+  /* background-color, not background: the shorthand would wipe the select's arrow image. */
+  select.on{border-color:var(--warn);color:var(--warn-fg);background-color:var(--warn-bg)}
+
+  /* Entity filter with search */
+
+  main.wrap{padding:34px 20px 60px;max-width:1200px;margin:0 auto}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);
+    border-radius:11px;padding:13px 16px;cursor:pointer;transition:border-color .12s ease,background .12s ease}
+  .row:hover{border-color:var(--accent);background:var(--panel2)}
+  .r-top{display:flex;align-items:center;gap:14px}
+  .r-left{display:flex;align-items:center;gap:12px;flex:1 1 240px;min-width:0}
+  .r-icon{flex:0 0 auto;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;
+    justify-content:center;font-weight:650;font-size:16px;user-select:none;overflow:hidden;
+    background:hsl(var(--h,220) var(--icon-s) var(--icon-bg-l));color:hsl(var(--h,220) var(--icon-s) var(--icon-fg-l))}
+  .r-icon img{width:100%;height:100%;object-fit:contain}
+  .r-icon.r-folder{background:var(--chip);color:var(--accent)}
+  .r-icon.r-folder svg{width:58%;height:58%}
+  .r-name{min-width:0}
+  .r-name .nm{font-size:16.5px;font-weight:700;letter-spacing:-0.01em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .r-name .vd{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;
+    display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .r-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  /* Product families (Adobe): one row stands for the vendor and opens like a folder onto every
+     product of theirs in the directory, the vendor's own base entry included. */
+  /* Block, not a flex column: Chrome sizes a grid body inside a column flexbox to 0 when its
+     content clips (overflow:hidden), so the folder would open onto nothing. */
+  .family{display:block;flex-shrink:0}
+  /* Opening and closing slides the products in and out (0fr → 1fr) in place, instead of
+     re-rendering the whole list, which replayed every row's entrance animation. */
+  .family-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}
+  .family.open>.family-body{grid-template-rows:1fr}
+  .family-body>.family-children{min-height:0;overflow:hidden;transition:opacity .22s ease;opacity:0}
+  .family.open>.family-body>.family-children{opacity:1}
+  .family-children>.row:first-child{margin-top:6px}
+  @media(prefers-reduced-motion:reduce){.family-body,.family-body>.family-children{transition:none}}
+  .row.family-head .r-count{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .family-caret{flex:none;width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:var(--muted);
+    font-size:13px;transition:transform .15s ease}
+  .row.family-head[aria-expanded="true"]{border-color:var(--accent)}
+  .row.family-head[aria-expanded="true"] .family-caret{transform:rotate(90deg);color:var(--accent)}
+  .family-children{display:flex;flex-direction:column;gap:6px;margin-left:28px;padding-left:14px;border-left:2px solid var(--line)}
+  .family-children .row{padding:10px 14px}
+  .family-children .r-icon{width:30px;height:30px;font-size:14px}
+  .family-children .r-name .nm{font-size:15px}
+  .family-children .r-desc{padding-left:42px}
+  /* "About Adobe": the vendor's own card, first in its dropdown. Tinted so it doesn't read as an app. */
+  .family-children .row.vendor-row{background:var(--chip);border-style:dashed}
+  .vendor-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+  .vf-step{display:inline-flex;align-items:baseline;gap:6px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:12.5px}
+  .vf-step small{color:var(--muted);font-size:11px}
+  .vf-about{background:var(--chip);border-style:dashed}
+  .vf-arrow{color:var(--muted);font-size:13px}
+  #modal textarea[data-vk]{font-family:inherit}
+  /* Manage vendors: one visible action per row, the rest behind a ⋯ menu. */
+  .fold-menu{position:relative}
+  .fold-menu>summary{list-style:none;padding-left:12px;padding-right:12px;font-size:16px;line-height:1}
+  .fold-menu>summary::-webkit-details-marker{display:none}
+  .fold-menu[open]>summary{border-color:var(--accent);color:var(--accent)}
+  .fold-menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:150px;padding:6px;display:flex;flex-direction:column;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .fold-menu-list button{all:unset;cursor:pointer;padding:8px 10px;border-radius:7px;font-size:13.5px}
+  .fold-menu-list button:hover,.fold-menu-list button:focus-visible{background:var(--chip)}
+  .fold-menu-list button.danger{color:var(--no-fg)}
+  .fold-menu-list button[disabled]{opacity:.5;cursor:default}
+  /* Activity log's type filter — the type tabs folded into one Filter button. */
+  .act-filter>summary{font-size:13px;display:inline-flex;align-items:center;gap:7px}
+  .act-filter-icon{width:14px;height:14px;flex:none}
+  .act-filter-current{color:var(--accent);font-weight:600}
+  .act-filter .fold-menu-list{left:0;right:auto;min-width:200px}
+  .act-filter .fold-menu-list button{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .act-filter .fold-menu-list button.on{color:var(--accent);font-weight:600}
+  .act-filter .tab-n{min-width:18px;padding:0 6px;border-radius:999px;background:var(--chip);color:var(--muted);font-size:11.5px;text-align:center}
+  .act-filter button.on .tab-n{background:var(--accent);color:#fff}
+  /* Activity log's From/To date range, beside the Filter button. */
+  .act-dates{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .act-dates label{display:flex;align-items:center;gap:6px}
+  .act-dates label > span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);opacity:.8}
+  .act-dates input[type=date]{width:auto;padding:6px 8px;font-size:13px}
+  .vendor-sec{margin:22px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--accent)}
+  .vendor-apps{display:flex;flex-wrap:wrap;gap:8px}
+  .vendor-app{display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font:inherit;font-size:13.5px;cursor:pointer}
+  .vendor-app:hover{border-color:var(--accent)}
+  .vendor-app .r-icon{width:24px;height:24px;font-size:11px}
+  .r-desc{margin:0;padding-left:48px;font-size:13px;line-height:1.45;color:var(--muted);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .chip{font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+  /* Entity chips are outlined so they don't read as the filled category chip beside them. */
+  .chip.entity{background:none;border:1px solid var(--line)}
+  /* Archived entity tags: dashed and struck through, so they read as history rather than a
+     live assignment even at a glance. */
+  .chip.entity.archived{border-style:dashed;text-decoration:line-through;opacity:.75}
+  /* Small inline reveal, e.g. "Show 2 archived" under the Entity box. */
+  .btn.mini{padding:4px 10px;font-size:11.5px;font-weight:600}
+  /* Inline text button, for "Request it as a new app instead" inside a field note. */
+  .link-btn{background:none;border:0;padding:0;font:inherit;color:var(--accent2);cursor:pointer;text-decoration:underline}
+  .link-btn:hover{filter:brightness(1.15)}
+  .policy-box{margin-top:7px}
+  .policy-box p{margin:0 0 8px;white-space:normal}
+  .policy-box p:last-child{margin-bottom:0}
+  .policy-steps{display:grid;gap:12px}
+  .policy-step{padding-left:13px;border-left:3px solid var(--accent)}
+  .policy-step-title{color:var(--text);font-size:13px;font-weight:700;margin-bottom:2px}
+  .policy-step p{margin:0;line-height:1.45;white-space:normal}

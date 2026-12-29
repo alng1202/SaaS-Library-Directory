@@ -1,0 +1,20 @@
+{
+  "name": "saas-directory-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SaaS app directory: a self-hosted catalog of approved software, access requests, contracts and pricing. Demo build with sample data; runs entirely on your computer.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "reset": "node -e \"require('fs').rmSync('data',{recursive:true,force:true});console.log('Demo data cleared; it is rebuilt with sample data on the next start.')\""
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.15.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.63.0"
+  }
+}

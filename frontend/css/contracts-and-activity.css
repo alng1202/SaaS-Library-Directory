@@ -1,0 +1,93 @@
+  /* Five columns on a wide screen; the reason, when there is one, spans the full width on its
+     own line beneath the row it belongs to. Collapses to stacked rows on narrow screens. */
+  .act-table{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  /* Contracts: every app's Northwind contract next to its public price, in one sortable table. */
+  .ct-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+  .ct-tools .ent-input{max-width:320px}
+  /* The filter pills live in a panel behind one Filter button, so the toolbar stays a single line. */
+  .ct-filter{position:relative}
+  .ct-filter-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 13px;border-radius:10px;cursor:pointer;
+    font:inherit;font-size:13.5px;font-weight:550;color:var(--text);background:var(--panel);border:1px solid var(--line)}
+  .ct-filter-btn:hover,.ct-filter-btn[aria-expanded="true"]{border-color:var(--accent)}
+  .ct-filter-btn .filter-n{font-weight:600}
+  .ct-pills{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:260px;max-width:calc(100vw - 32px);
+    display:grid;gap:6px;padding:10px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .ct-pills[hidden]{display:none}
+  .ct-pills .ct-pill{display:flex;justify-content:space-between;align-items:center;text-align:left;border-radius:8px;padding:7px 11px}
+  .ct-pill{font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+  .ct-pill b{font-weight:600;color:var(--text);margin-left:4px}
+  .ct-pill.on{background:var(--appr-bg);color:var(--appr-fg);border-color:transparent}
+  .ct-pill.on b{color:inherit}
+  .ct-table{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .ct-row{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(130px,1fr) minmax(170px,1.1fr) minmax(170px,1.2fr);
+    gap:14px;padding:11px 14px;border-top:1px solid var(--line);align-items:center;font-size:13.5px;width:100%;
+    text-align:left;font:inherit;font-size:13.5px;color:var(--text);background:none;border-left:0;border-right:0;border-bottom:0}
+  .ct-row:first-child{border-top:none}
+  button.ct-row{cursor:pointer}button.ct-row:hover{background:var(--chip)}
+  .ct-head{background:var(--chip);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .ct-sort{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-transform:inherit;letter-spacing:inherit;text-align:left}
+  .ct-sort.on{color:var(--text)}
+  .ct-name{font-weight:600}
+  .ar-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer}
+  .ar-toggle .ar-knob{position:relative;width:28px;height:16px;border-radius:999px;background:var(--line);transition:background .15s}
+  .ar-toggle .ar-knob::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--panel);transition:left .15s}
+  .ar-toggle.on{color:var(--text)}.ar-toggle.on .ar-knob{background:var(--accent)}.ar-toggle.on .ar-knob::after{left:14px}
+  .chip.helpdesk{background:var(--appr-bg);color:var(--appr-fg);border-color:transparent;font-weight:600}
+  .helpdesk-btn{font:inherit;font-size:12.5px;cursor:pointer}
+  .ct-kind{display:inline-block;margin:4px 6px 0 0;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+  .ct-kind-fields{display:grid;gap:6px}
+  .pc-contract-form .ct-kind-fields{margin-top:14px}
+  .modal .form-grid .ct-kind-fields label.pe-custom{display:flex;align-items:center;gap:8px;margin:0;font-size:13.5px;font-weight:500;color:var(--text);cursor:pointer}
+  .modal .form-grid .ct-kind-fields label.pe-custom input{width:auto;margin:0;flex:none}
+  .vc-apps{max-height:240px;overflow:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:grid;gap:2px}
+  .modal .form-grid .vc-apps label.vc-app{display:flex;align-items:center;gap:8px;margin:0;padding:5px 0;font-size:13px;font-weight:400;color:var(--text);cursor:pointer}
+  .modal .form-grid .vc-apps label.vc-app input{width:auto;flex:none;margin:0;padding:0}
+  .vc-app .pc-sub{margin-left:auto}
+  .vc-apps-head{display:flex;justify-content:space-between;margin-top:8px;padding:0 11px 0 34px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  /* Vendor contract form: the checkbox sits level with the Bought through box beside it. */
+  .modal .form-grid .vc-auto{display:flex;align-items:flex-end;padding-bottom:10px}
+  .modal .form-grid .vc-auto label.pe-custom{margin:0;display:flex;align-items:center;gap:8px;font-weight:400;color:var(--text);font-size:13px}
+  .modal .form-grid .vc-auto input{width:auto;margin:0}
+  .rs-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .rs-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 11px;border-radius:999px;border:1px solid var(--line);font-size:13px}
+  .rs-chip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1}
+  .ct-group{background:var(--panel2)}
+  .ct-member .ct-name{padding-left:18px;position:relative}
+  .ct-member .ct-name::before{content:"";position:absolute;left:4px;top:2px;bottom:6px;width:8px;border-left:2px solid var(--line);border-bottom:2px solid var(--line);border-bottom-left-radius:4px}
+  .ct-included{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .ct-sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px}
+  .ct-none{color:var(--muted)}
+  .ct-warn{color:var(--warn-fg)}
+  .ct-row .flag{margin-top:4px}
+  .flag.no{background:var(--no-bg);color:var(--no-fg)}
+  .ct-notes{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+  .ct-note{margin-top:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--chip);font-size:12.5px;white-space:pre-line;text-align:left}
+  .ct-notes .ct-note{margin-top:0}
+  .ct-note.user{background:var(--appr-bg);border-color:transparent}
+  .ct-note-k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+  .ct-note.user .ct-note-k{color:var(--appr-fg)}
+  @media (max-width:860px){.ct-row{grid-template-columns:1fr 1fr;gap:6px 14px}.ct-row>:first-child{grid-column:1/-1}.ct-head{display:none}}
+  /* Every column but Item is a fixed width, not auto/content-sized — each .act-row is its own grid
+     instance (no CSS subgrid), so an auto column sizes to THAT row's content alone. Auto on the
+     Action column meant "Snapshot downloaded" stretched its row's column 2 wider than a plain
+     "Approved" row's, throwing every column after it out of alignment row to row. Fixed widths
+     make every row compute the same layout regardless of its own content. */
+  .act-row{display:grid;grid-template-columns:minmax(180px,1.3fr) 150px 150px minmax(150px,1fr) minmax(150px,1fr);
+    gap:12px;padding:11px 14px;border-top:1px solid var(--line);align-items:baseline;font-size:13.5px}
+  .act-row:first-child{border-top:none}
+  .act-head{background:var(--chip);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .act-when{color:var(--muted);white-space:nowrap}
+  .act-sub{display:block;font-size:11.5px;color:var(--muted)}
+  .act-links a{font-size:12.5px}
+  .act-reason{grid-column:1/-1;display:grid;grid-template-columns:130px 1fr;gap:12px;padding:10px 12px;
+    border:1px solid color-mix(in srgb,var(--warn) 38%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--warn) 8%,transparent);font-size:12.5px}
+  .act-reason-label{color:var(--warn);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  /* pre-line so a multi-field diff or snapshot keeps one change per line — collapsed into a
+     single run of text, "Approved: No → Yes Admin Notes: changed" reads as one sentence. */
+  .act-detail{grid-column:1/-1;font-size:12.5px;color:var(--muted);padding-top:2px;white-space:pre-line}
+  @media (max-width:860px){
+    .act-row{grid-template-columns:1fr;gap:4px}
+    .act-head{display:none}
+    .act-reason{grid-column:auto;grid-template-columns:1fr;gap:4px;margin-top:5px}
+    .act-detail{grid-column:auto}
+  }

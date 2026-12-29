@@ -1,0 +1,74 @@
+  /* Contract import preview */
+  .ci-rules{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.55}
+  .ci-wrap{max-height:52vh;overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px}
+  .ci-table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .ci-table th,.ci-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .ci-table thead th{position:sticky;top:0;background:var(--panel2);font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  .ci-table td.num{text-align:right;white-space:nowrap}
+  .ci-table tr.ci-skip td{color:var(--muted)}
+  .ci-table select{width:100%;min-width:150px;padding:5px 6px;font-size:12.5px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:7px}
+  .ci-act{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+  .ci-act.new,.ci-act.update{background:var(--ok-bg);color:var(--ok-fg)}
+  .ci-act.older,.ci-act.unmatched{background:var(--warn-bg);color:var(--warn-fg)}
+  .ci-short{max-height:32vh}
+  .ci-need{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+  .ci-need p{margin:0 0 8px}
+  .ci-need-grid{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:8px 12px;align-items:center}
+  .ci-need-grid select{width:100%}
+  @media (max-width:600px){.ci-need-grid{grid-template-columns:1fr}}
+  .ci-entity{display:grid;gap:6px}
+  .ci-ent-on{justify-self:start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--appr-bg);color:var(--appr-fg)}
+  /* Other entities: outlined but grayed out until per-entity contracts land. */
+  .ci-wip{opacity:.5;pointer-events:none;user-select:none;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+  .ci-wip-head{font-weight:600;color:var(--muted);margin-bottom:6px}
+  .ci-wip-tag{font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);margin-left:4px}
+  .ci-wip-ents{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+  .ci-wip-ents span{padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+  .ci-wip-steps{margin:0;padding-left:18px;line-height:1.55}
+  .ci-wip-found{margin-top:18px}
+  .ci-wip-found p{margin:0 0 6px}
+  .ci-wip-ent{margin-top:6px}
+  .ci-wip-ent ul{margin:2px 0 0;padding-left:18px;line-height:1.5}
+  .ci-h{margin:18px 0 4px;font-size:14px}
+  .ci-files{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+  .ci-files .pc-sub,.ci-table .pc-sub{display:block}
+  .ci-table td.num .pc-sub{white-space:normal}
+  .ci-table td:last-child,.ci-table th:last-child{padding-right:16px}
+  .ci-th-sub{text-transform:none;letter-spacing:0;font-weight:400}
+  .ci-lines,.ci-flags{margin:4px 0 0;padding-left:16px;font-size:11.5px;line-height:1.45;text-align:left;white-space:normal}
+  .ci-lines{color:var(--muted)}
+  .ci-flags li.info{color:var(--muted)}
+  .ci-flags li.warn{color:var(--warn-fg)}
+  .ci-older{margin-top:4px;font-size:11.5px;color:var(--muted)}
+  .ci-older summary{cursor:pointer}
+  .ci-older ul{margin:4px 0 0;padding-left:16px}
+  /* Compare: every contract the files (and the stored price) hold for one app, side by side. */
+  .ci-cmp{margin-top:6px;font-size:12px}
+  .ci-cmp summary{cursor:pointer;color:var(--accent);font-weight:600}
+  .ci-cmp-list{display:grid;gap:6px;margin-top:6px}
+  .modal .form-grid label.ci-cmp-opt{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:start;margin:0;padding:7px 10px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:12.5px;font-weight:400;color:var(--text);text-transform:none;letter-spacing:0}
+  .modal .form-grid label.ci-cmp-opt:has(input:checked){border-color:var(--accent);background:var(--panel2)}
+  .modal .form-grid label.ci-cmp-opt input{width:auto;margin:2px 0 0;padding:0;flex:none}
+  .ci-cmp-opt .num{text-align:right;white-space:nowrap}
+  .ci-cmp-tag{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
+  .ci-cmp-reset{margin-top:2px}
+  @media(max-width:820px){.modal.has-pricing{grid-template-columns:1fr;gap:16px}.pricing-card,.pc-stack{position:static}}
+  /* Edit App uses the same split, with a wider right column so the pricing table has room. The box
+     scrolls on its own when it's taller than the window, so it can stay pinned beside the form. */
+  .modal.has-pricing.edit-split{max-width:1180px;grid-template-columns:minmax(0,1fr) 460px}
+  .pricing-edit-card{max-height:calc(100vh - 48px);overflow-y:auto}
+  /* Cancel / Save stay pinned to the bottom of the window while the form scrolls. */
+  .edit-split .modal-foot{position:sticky;bottom:-40px;z-index:3;background:var(--panel);border-radius:0 0 18px 18px;box-shadow:0 -8px 16px -12px rgba(0,0,0,.45)}
+  .modal .pricing-edit-card .form-grid .field-note{margin-top:10px}
+  /* Narrow screens: back to one box, with pricing sitting in the form just before Approval and Save
+     (the left box's contents join the modal so the pricing box can slot in between them). */
+  /* Mid-width windows keep pricing on the right, in a narrower column. */
+  @media(min-width:721px) and (max-width:940px){
+    .modal.has-pricing.edit-split{grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:14px}
+    .edit-split>.pricing-card{position:sticky}}
+  @media(max-width:720px){
+    .modal.has-pricing.edit-split{display:flex;flex-direction:column;gap:0;background:var(--panel2);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+    .edit-split>.detail-main{display:contents}
+    .edit-split>.detail-main>.modal-head{order:1}.edit-split>.detail-main>.modal-body{order:2}
+    .edit-split>.pricing-edit-card{order:3;max-height:none;overflow:visible;border:none;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:none;padding:16px 24px}
+    .edit-split>.detail-main>.appr-choice-wrap{order:4}.edit-split>.detail-main>.form-err{order:5}.edit-split>.detail-main>.modal-foot{order:6}}

@@ -1,0 +1,144 @@
+  /* Pricing editor (Edit App form). Laid out like the Pricing box on the app page — a
+     Plan / Monthly / Yearly table with section headings and an enterprise box — so editing
+     looks like the thing being edited rather than a grid of separate fields. */
+  .pricing-editor{display:grid;gap:10px}
+  .pe-table{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:10px 12px 4px}
+  .pe-thead,.pe-plan{display:grid;grid-template-columns:22px minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr) 28px;column-gap:8px}
+  .pe-thead{padding:0 0 6px;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600}
+  .pe-thead span:nth-child(n+3){text-align:right}
+  .pe-row{padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+  .pe-row:last-child{border-bottom:none}
+  .pe-plan{grid-template-rows:auto auto;row-gap:4px}
+  .pe-sec{display:grid;grid-template-columns:22px minmax(0,1fr) 28px;column-gap:8px;padding-top:12px}
+  .modal .form-grid .pe-row input,.modal .form-grid .pe-row select{margin:0;padding:6px 8px;font-size:13.5px;border-radius:7px}
+  /* Fields read as plain text, like the Pricing box, until the row is pointed at or being edited.
+     Touch screens have no hover, so they always show the outlines. */
+  .modal .form-grid .pe-row input:not([type=checkbox]),.modal .form-grid .pe-row select{background-color:transparent;border-color:transparent}
+  .modal .form-grid .pe-row:hover input:not([type=checkbox]),.modal .form-grid .pe-row:hover select,
+  .modal .form-grid .pe-row:focus-within input:not([type=checkbox]),.modal .form-grid .pe-row:focus-within select{border-color:var(--line)}
+  .modal .form-grid .pe-row input:focus,.modal .form-grid .pe-row select:focus{border-color:var(--accent)}
+  @media(hover:none){.modal .form-grid .pe-row input:not([type=checkbox]),.modal .form-grid .pe-row select{border-color:var(--line)}}
+  .modal .form-grid .pe-plan .pe-name{font-weight:600}
+  .modal .form-grid .pe-plan .pe-mo,.modal .form-grid .pe-plan .pe-yr,.modal .form-grid .pe-plan .pe-am{text-align:right;font-variant-numeric:tabular-nums}
+  .modal .form-grid .pe-sec input{font-size:12.5px;font-weight:700;color:var(--accent2)}
+  .pe-handle{grid-row:1/-1;align-self:stretch;display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:none;color:var(--muted);font-size:15px;line-height:1;cursor:grab;touch-action:none;padding:0}
+  .pe-handle:hover,.pe-handle:focus-visible{background:var(--chip);color:var(--text)}
+  .pe-row.pe-dragging{background:var(--panel2);opacity:.9;box-shadow:0 6px 18px rgba(0,0,0,.15);border-radius:8px;position:relative;z-index:2}
+  .pe-row.pe-dragging .pe-handle{cursor:grabbing}
+  .pe-plan .pe-name{grid-column:2;grid-row:1}
+  .pe-plan .pe-mo{grid-column:3;grid-row:1}
+  .pe-plan .pe-yr{grid-column:4;grid-row:1}
+  .pe-plan .pe-remove,.pe-sec .pe-remove{grid-column:-2;grid-row:1;width:28px;height:28px;font-size:16px;border-radius:7px}
+  .pe-plan-meta{grid-column:2;grid-row:2;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .modal .form-grid .pe-plan-meta select{width:auto;padding:3px 26px 3px 8px;font-size:12px;color:var(--muted);background-position:right 9px center}
+  .modal .form-grid .pe-row label.pe-custom{display:flex;align-items:center;gap:5px;margin:0;font-size:12px;font-weight:500;color:var(--muted)}
+  .modal .form-grid .pe-row label.pe-custom input{width:auto}
+  .pe-am-wrap{grid-column:3/5;grid-row:2;display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:11.5px;color:var(--muted)}
+  .modal .form-grid .pe-am-wrap .pe-am{width:72px;flex:none;padding:3px 6px;font-size:12px}
+  .pe-contact-text{grid-column:3/5;grid-row:1;text-align:right;color:var(--muted);font-size:13.5px;display:none}
+  .pe-plan.is-custom .pe-mo,.pe-plan.is-custom .pe-yr,.pe-plan.is-custom .pe-am-wrap{display:none}
+  .pe-plan.is-custom .pe-contact-text{display:block}
+  .pe-empty{padding:10px 0;font-size:13px;color:var(--muted)}
+  #pe_rows:not(:empty)+.pe-empty{display:none}
+  .pe-enterprise{padding:10px 12px;border-radius:10px;background:var(--chip)}
+  .pe-ent-k{font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-weight:700;color:var(--muted);margin:0 0 6px}
+  .modal .form-grid .pe-enterprise label.pe-ent-opt{display:flex;align-items:center;gap:8px;margin:0;padding:6px 2px;font-size:13.5px;font-weight:500;color:var(--text);cursor:pointer}
+  .modal .form-grid .pe-enterprise label.pe-ent-opt input{width:auto;margin:0;accent-color:var(--accent)}
+  .modal .form-grid .pe-enterprise .pe-ent-fields input{background:var(--panel2);padding:8px 10px;font-size:13.5px}
+  .pe-ent-fields{display:none;gap:8px;margin:2px 0 6px 24px}
+  .pe-ent-fields[data-for="priced"]{grid-template-columns:1fr 1fr}
+  .pe-enterprise[data-kind="priced"] .pe-ent-fields[data-for="priced"]{display:grid}
+  .pe-enterprise[data-kind="custom"] .pe-ent-fields[data-for="custom"]{display:block}
+  /* Token usage (API rates): off by default; switched on, the model / charge rows and notes show. */
+  .pe-usage{padding:10px 12px;border-radius:10px;background:var(--chip);margin-top:10px}
+  .modal .form-grid .pe-usage label.pe-ent-opt{display:flex;align-items:center;gap:8px;margin:0;padding:4px 2px;font-size:13.5px;font-weight:600;color:var(--text);cursor:pointer}
+  .modal .form-grid .pe-usage label.pe-ent-opt input{width:auto;margin:0;accent-color:var(--accent)}
+  .pe-usage-body{display:none;margin-top:8px}
+  .pe-usage.on .pe-usage-body{display:block}
+  .pe-usage .pe-ent-k{margin:12px 0 6px}
+  .pe-usage-per{display:flex;align-items:center;gap:8px}
+  .modal .form-grid .pe-usage-per label{margin:0;white-space:nowrap}
+  /* Each rate is a small card: name and remove on top, then the token kind, then labelled prices. */
+  .pe-urow{display:grid;gap:6px;align-items:end;padding:8px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+  .pe-umodel{grid-template-columns:repeat(3,minmax(0,1fr)) 28px;grid-template-areas:"name name name rm" "kind kind old old" "in out cache cache"}
+  .pe-umodel .pu-name{grid-area:name}.pe-umodel .pu-kind{grid-area:kind}.pe-umodel .pu-old{grid-area:old}
+  .pe-umodel .pu-in-f{grid-area:in}.pe-umodel .pu-out-f{grid-area:out}.pe-umodel .pu-cache-f{grid-area:cache}
+  .pe-uother{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 28px;grid-template-areas:"name name rm" "price per per"}
+  .pe-uother .pu-name{grid-area:name}.pe-uother .pu-price-f{grid-area:price}.pe-uother .pu-per-f{grid-area:per}
+  .pe-urow .pu-remove{grid-area:rm;width:28px;height:28px;padding:0;font-size:16px;line-height:1;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+  .pe-urow .pu-remove:hover{color:var(--text);border-color:var(--muted)}
+  .modal .form-grid .pe-usage label.pu-f{display:flex;flex-direction:column;gap:2px;margin:0;font-size:11px;font-weight:600;color:var(--muted)}
+  .modal .form-grid .pe-usage input,.modal .form-grid .pe-usage textarea{background:var(--bg);padding:6px 8px;font-size:13px;margin:0}
+  .modal .form-grid .pe-usage .pu-old{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin:0;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
+  .modal .form-grid .pe-usage .pu-old input{width:auto}
+  .pe-usage > .pe-usage-body > .btn{margin-bottom:4px}
+  .pe-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pe-meta .pe-wide{grid-column:1/-1}
+  .modal .form-grid .pe-meta label{margin:0 0 4px}
+  .pe-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pe-actions #pe_clear{margin-left:auto}
+  /* Decluttering: unused plan sub-lines hide until the row is clicked into. */
+  .pe-plan:not(.has-meta):not(:focus-within) .pe-plan-meta,.pe-plan:not(.has-meta):not(:focus-within) .pe-am-wrap{display:none}
+  .modal .form-grid .pe-plan:not(.is-custom):not(:focus-within) label.pe-custom{display:none}
+  .modal .form-grid .pe-plan:not(:focus-within) select.pe-unit:has(option[value=""]:checked){display:none}
+  .pe-plan:not(:focus-within) .pe-am-wrap:has(.pe-am:placeholder-shown){visibility:hidden}
+  /* Collapsible sections in the pricing panel, each with a one-line summary. */
+  .pe-fold{border:1px solid var(--line);border-radius:12px;background:var(--chip)}
+  .pe-fold>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--text)}
+  .pe-fold>summary::-webkit-details-marker{display:none}
+  .pe-fold>summary::before{content:'\25B8';color:var(--muted);font-size:11px;transition:transform .15s}
+  .pe-fold[open]>summary::before{transform:rotate(90deg)}
+  .pe-fold-sum{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+  .pe-fold>.pe-enterprise,.pe-fold>.pe-usage{background:none;margin:0;padding-top:0}
+  .pe-fold>.pe-enterprise>.pe-ent-k{display:none}
+  .pricing-edit-card .pe-contract.pe-fold{margin-top:14px;padding:0}
+  .pe-contract.pe-fold>:not(summary){margin-left:12px;margin-right:12px}
+  .pe-contract.pe-fold[open]{padding-bottom:12px}
+  .link-btn{border:0;background:none;padding:2px 4px;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent2);cursor:pointer;border-radius:6px}
+  .link-btn:hover{text-decoration:underline}
+  .link-btn.danger-link{color:var(--no);font-weight:500}
+  .link-btn.strong{color:var(--warn)}
+  .pc-contract-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .pc-contract-links{display:flex;gap:2px;margin-top:-4px}
+  /* Edit form: headings between groups, short fields side by side. */
+  /* Small caps label between groups of fields (Edit app, Edit vendor). Its own class: the request
+     forms use .form-section as a box around a whole section, and this would shrink and capitalize
+     every note inside it. */
+  .modal .form-grid .form-heading{margin:26px 0 2px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+  .form-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .form-pair>div{min-width:0}
+  @media(max-width:560px){.form-pair{grid-template-columns:1fr}}
+  /* The pricing editor stacks each plan when its box is narrow (a phone, or a squeezed side column),
+     keyed to the box's own width rather than the window's. */
+  .pricing-edit-card{container-type:inline-size}
+  /* While Generate is still reading the vendor's pricing page: the box is greyed and locked, and says where it's reading from. */
+  .pe-pulling-note{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:10px 12px;border-radius:10px;
+    background:var(--appr-bg);color:var(--appr-fg);font-size:13px;line-height:1.4}
+  .pe-pulling-note b{font-weight:650;word-break:break-all}
+  .pe-spin{width:14px;height:14px;flex:0 0 auto;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:snap-dl-spin .8s linear infinite}
+  .pricing-edit-card.pe-pulling #pe{opacity:.45;filter:grayscale(1);pointer-events:none;user-select:none;transition:opacity .2s ease}
+  .btn .pe-spin{width:12px;height:12px;margin-right:7px;display:inline-block;vertical-align:-1px}
+  @container (max-width:400px){
+    .pe-thead{display:none}
+    .pe-plan{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 28px;grid-template-rows:auto auto auto auto}
+    .pe-plan .pe-name{grid-column:2/4}
+    .pe-plan-meta{grid-column:2/4}
+    .pe-plan .pe-mo{grid-column:2;grid-row:3}
+    .pe-plan .pe-yr{grid-column:3;grid-row:3}
+    .pe-am-wrap{grid-column:2/4;grid-row:4}
+    .pe-contact-text{grid-column:2/4;grid-row:3}
+    .modal .form-grid .pe-plan .pe-mo,.modal .form-grid .pe-plan .pe-yr{text-align:left}
+    .pe-meta{grid-template-columns:1fr}}
+  /* A mid-width box (the Edit app side column, ~460px) keeps the Monthly / Yearly headings, but the
+     plan name gets a line of its own so long names ("Acrobat Standard for teams") aren't cut off,
+     and the billed-annually line spans the row instead of wrapping under the Monthly column. */
+  @container (min-width:401px) and (max-width:600px){
+    .pe-plan{grid-template-rows:auto auto auto}
+    .pe-plan .pe-name{grid-column:2/5;grid-row:1}
+    .pe-plan-meta{grid-column:2;grid-row:2}
+    .pe-plan .pe-mo{grid-column:3;grid-row:2}
+    .pe-plan .pe-yr{grid-column:4;grid-row:2}
+    .pe-contact-text{grid-column:3/5;grid-row:2}
+    .pe-am-wrap{grid-column:2/5;grid-row:3;white-space:nowrap}}
+  @media(max-width:560px){.family-children{margin-left:10px;padding-left:10px}}
+  @media(max-width:560px){.field{grid-template-columns:1fr;gap:3px}.head-inner{padding:16px 16px 24px}.r-tags{justify-content:flex-start}.vendor-contact-row{grid-template-columns:1fr 36px}.vendor-contact-row select{grid-column:1/-1}.vendor-contact-row input{grid-column:1}.vendor-contact-remove{grid-column:2}}

@@ -1,0 +1,126 @@
+  /* Auth: dev-login bar, identity badge, and admin dashboard */
+  .devbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 16px;
+    background:rgba(240,180,60,.14);border-bottom:1px solid rgba(240,180,60,.4);font-size:13px}
+  .devbar .devtag{font-weight:700;letter-spacing:.04em;font-size:11px;padding:2px 7px;border-radius:5px;
+    background:rgba(240,180,60,.35);color:#7a5a10}
+  :root[data-theme="dark"] .devbar .devtag{color:#f0c860}
+  .devbar .devwho{color:var(--muted,#888)}
+  .devbar input{padding:4px 8px;border-radius:6px;border:1px solid rgba(128,128,128,.4);
+    background:transparent;color:inherit;font-size:13px;min-width:230px}
+  .devbar .btn{padding:3px 10px;font-size:12px}
+  .whoami{font-size:12px;color:var(--muted,#888);margin-right:6px;display:inline-flex;align-items:center;gap:6px}
+  .whoami .rolebadge{font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+    padding:2px 7px;border-radius:999px}
+  .whoami .rolebadge.admin{background:rgba(80,180,120,.2);color:#2e7d4f}
+  .whoami .rolebadge.user{background:rgba(128,128,128,.18);color:var(--muted,#888)}
+  :root[data-theme="dark"] .whoami .rolebadge.admin{color:#6fdd9c}
+  .auth-action{white-space:nowrap}
+  /* The header's backdrop-filter makes it the containing block for this "fixed" chip, so it
+     parks in the header's top-right corner rather than the viewport's. Reserve a strip for
+     it (localhost only) instead of letting the header buttons run underneath. */
+  .demo-mode{display:none;position:fixed;top:6px;right:16px;z-index:20;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+  header.has-demo .head-inner{padding-top:46px}
+  .demo-mode .mode-label{font-size:11px;color:var(--muted);padding:0 5px}
+  .demo-mode button{border:0;border-radius:7px;background:transparent;color:var(--muted);padding:5px 8px;font-size:11px;font-weight:650;cursor:pointer}
+  .demo-mode button.on{background:var(--accent);color:#fff}
+  /* The panel is built from the same vocabulary as the sign-in screen — a shaded surface, one
+     drifting accent bloom, tokens throughout — so an admin crossing from sign-in into the
+     dashboard stays in one product. It stays quieter than the sign-in screen on purpose: this is
+     a surface people work on every day, and anything that moves next to a number gets read as
+     the number changing. */
+  .dashboard{position:relative;overflow:hidden;margin:0 0 22px;padding:20px 20px 22px;
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(150deg,var(--panel) 0%,var(--bg) 72%);
+    box-shadow:var(--shadow);animation:view-in .2s ease-out}
+  .dashboard>*{position:relative;z-index:1}
+  /* Decoration: aria-hidden, pointer-events:none, deletable without touching the layout. One
+     bloom rather than the sign-in screen's two, at roughly a third of the opacity — enough to
+     give the panel a light source, not enough to compete with the cards on top of it. */
+  .dash-art{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
+  /* Sized off the panel's *height*, not its width: a width-based circle on a 1200px-wide panel
+     is taller than the panel itself and washes the whole right half instead of lighting a
+     corner. Light mode gets roughly half the opacity — the same alpha over white reads far
+     heavier than it does over #0f1115. */
+  .dash-art::before{content:"";position:absolute;height:150%;aspect-ratio:1;right:-6%;top:-72%;
+    border-radius:50%;background:radial-gradient(circle closest-side,var(--accent),transparent);
+    filter:blur(46px);opacity:.3;animation:dashBloom 38s ease-in-out infinite}
+  :root[data-theme="light"] .dash-art::before{opacity:.15}
+  @keyframes dashBloom{0%,100%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(-7%,6%) scale(1.12)}}
+  .dashboard .dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .dashboard .dash-head h2{margin:0;font-size:18px;font-weight:650;letter-spacing:-.1px}
+  .dashboard .dash-title{display:flex;align-items:center;gap:11px;min-width:0}
+  .dashboard .dash-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  /* 36px/9px radius is the app row's icon tile, reused so the header mark reads as part of the
+     same family rather than a badge borrowed from somewhere else. */
+  .dashboard .dash-mark{width:36px;height:36px;flex:0 0 auto;border-radius:9px;
+    display:grid;place-items:center;color:var(--accent);
+    background:var(--appr-bg);border:1px solid var(--line)}
+  /* A caption per group says what the divider between them means. Without it the three clusters
+     read as one row of nine cards and the grouping does no work. */
+  .stat-cap{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 8px}
+  /* Three groups, each captioned: what the catalog holds, what is waiting on someone (stale
+     review), and how much of it is in Okta. Every card is the same width whatever its group, so
+     each column grows in proportion to its card count (--cards, set on the column). The basis
+     covers what isn't card — the 10px gaps between cards, plus the divider's 1px border and 14px
+     padding on every column after the first — so only card width is shared out by flex-grow. */
+  .stat-groups{display:flex;gap:14px}
+  /* Column, then a grid that takes the leftover height: the caption sits above every group and
+     the cards below it still line up bottom-to-bottom across groups of unequal card counts. */
+  .stat-col{display:flex;flex-direction:column;min-width:0;
+    flex:var(--cards) 1 calc((var(--cards) - 1) * 10px)}
+  .stat-col>.stat-group{flex:1}
+  .stat-col + .stat-col{border-left:1px solid var(--line);padding-left:14px;
+    flex-basis:calc((var(--cards) - 1) * 10px + 15px)}
+  /* 100px, not 112px: at the 1200px container the nine cards get ~110px each after gaps
+     and group dividers, so a 112px floor overflows the tracks and clips the last card. */
+  .stat-group{display:grid;grid-template-columns:repeat(var(--cards),minmax(100px,1fr));gap:10px}
+  /* A card is a lit surface on the panel's gradient rather than a grey wash on a grey wash:
+     the top-to-bottom panel2->panel fill plus a hairline reads as raised in dark mode, and the
+     shadow does the same job in light mode where both stops are white. */
+  .stat{position:relative;overflow:hidden;padding:12px 14px 13px;border-radius:11px;
+    background:linear-gradient(180deg,var(--panel2) 0%,var(--panel) 100%);
+    border:1px solid var(--line);box-shadow:0 1px 2px rgba(10,15,30,.06);
+    transition:border-color .16s ease,background .16s ease,box-shadow .16s ease,transform .16s ease}
+  /* Proportional figures, not tabular: these are standalone display numbers, and tabular-nums
+     gives every digit a zero's width, which reads loose at 27px. Tabular is for columns. */
+  .stat .num{font-size:27px;font-weight:700;line-height:1;letter-spacing:-.6px}
+  .stat .lbl{font-size:12px;color:var(--muted,#888);margin-top:5px}
+  .stat.warn{background:var(--warn-bg);border-color:rgba(240,180,60,.4)}
+  /* Share-of-total meter. Redundant with the number above it by design — it is a glance-level
+     sense of proportion, never the only way to read the value. Track is a light step of the
+     card's own ramp (accent tint, or warn tint on a warn card) so the state reads across the
+     whole bar. Cards where a share of the catalog is meaningless (request queues) omit it. */
+  .stat.meter{padding-bottom:17px}
+  .stat.meter::before,.stat.meter::after{content:"";position:absolute;left:14px;bottom:11px;
+    height:3px;border-radius:999px}
+  .stat.meter::before{right:14px;background:var(--appr-bg)}
+  .stat.meter::after{width:calc(var(--pct,0) * (100% - 28px));background:var(--accent);
+    transition:width .3s ease}
+  .stat.warn.meter::before{background:rgba(240,180,60,.22)}
+  .stat.warn.meter::after{background:var(--warn)}
+  button.stat{color:inherit;text-align:left;font:inherit;cursor:pointer}
+  button.stat:hover{transform:translateY(-2px);border-color:var(--accent);
+    box-shadow:0 6px 16px rgba(10,15,30,.16)}
+  button.stat.on{border-color:var(--accent);background:var(--appr-bg);box-shadow:0 0 0 2px rgba(91,140,255,.12)}
+  button.stat.warn.on{border-color:var(--warn);background:var(--warn-bg);box-shadow:0 0 0 2px rgba(240,180,60,.12)}
+  button.stat.attention{animation:review-pulse 2.4s ease-in-out infinite}
+  @keyframes review-pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,180,60,0)}50%{box-shadow:0 0 0 3px rgba(240,180,60,.17)}}
+  @keyframes view-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .list .row{animation:view-in .18s ease-out both;animation-delay:min(calc(var(--row-index,0) * 12ms),120ms)}
+  @media(prefers-reduced-motion:reduce){
+    .dashboard,.list .row,button.stat.attention,.dash-art::before{animation:none}
+    .stat,.stat.meter::after{transition:none}
+    button.stat:hover{transform:none}
+  }
+  /* Six cards in one row get cramped under a full-width desktop, so stack the groups before
+     the labels start wrapping. A top divider replaces the side one. */
+  @media(max-width:1180px){
+    .stat-groups{display:grid;grid-template-columns:1fr}
+    .stat-col + .stat-col{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
+    /* Groups stack full-width here, so cards are sized as a third of the row — what the three-card
+       Catalog group gets — and the smaller groups sit left-aligned at that same size. A group with
+       more than three cards (Needs action) splits the row evenly instead of overflowing it. */
+    .stat-group{grid-template-columns:repeat(var(--cards),calc((100% - (max(3,var(--cards)) - 1) * 10px) / max(3,var(--cards))))}
+  }

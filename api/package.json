@@ -1,0 +1,6 @@
+{
+  "name": "cloud-app-directory-api",
+  "version": "1.0.0",
+  "description": "Google-auth-gated API for the Cloud App Library on Google Cloud Run.",
+  "engines": { "node": ">=18" }
+}

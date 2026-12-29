@@ -1,0 +1,116 @@
+  /* ── Software request (VSAQ) workflow ─────────────────────────────────────── */
+  /* The slash command on the Slack handoff screen. Rendered as something you copy rather
+     than something you read: the whole point of that screen is getting `/vsaq` typed
+     correctly into Slack, so it is the one element that must not look like prose. */
+  .cmd-row{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0}
+  .cmd-stack{flex:1;min-width:0}
+  .cmd{padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:var(--chip);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:600;
+    letter-spacing:.3px;user-select:all}
+  .cmd-example{margin:6px 0 0 13px;color:var(--muted);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:600;
+    letter-spacing:.3px}
+  /* The Helpdesk bot hand-off prompt: unlike .cmd (one short slash command), this is a compiled
+     multi-line message, so it needs pre-wrap and a scroll cap rather than a single bold line. */
+  .prompt-block{padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:var(--chip);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;
+    white-space:pre-wrap;user-select:all;max-height:320px;overflow:auto}
+  .prompt-block + .prompt-block{margin-top:12px}
+  /* Unread-decision counter on the "My Requests" button. */
+  /* Global actions get their own row so the title line stays identity + status only.
+     Three zones, three rows — nothing has to fight for the same horizontal space. */
+  .action-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  /* Request chooser. It is intentionally more substantial than a generic dropdown: choosing the
+     wrong workflow costs either a duplicate security review or a rejected seat request. */
+  .menu-wrap{position:relative;display:inline-flex}
+  #requestBtn{display:inline-flex;align-items:center;gap:7px;padding-inline:12px}
+  #requestBtn[aria-expanded="true"]{color:var(--text);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .request-btn-icon{width:17px;height:17px;display:inline-grid;place-items:center;color:var(--accent)}
+  .request-btn-icon svg,.menu-icon svg{width:100%;height:100%;display:block}
+  .menu-caret{font-size:10px;transition:transform .16s ease;color:var(--muted)}
+  #requestBtn[aria-expanded="true"] .menu-caret{transform:rotate(180deg)}
+  .menu{position:absolute;top:calc(100% + 9px);left:0;z-index:40;width:min(390px,calc(100vw - 32px));padding:10px;
+    background:color-mix(in srgb,var(--panel) 96%,transparent);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 18px 48px rgba(0,0,0,.28);backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:7px;
+    transform-origin:top left;animation:requestMenuIn .14s ease-out}
+  @keyframes requestMenuIn{from{opacity:0;transform:translateY(-5px) scale(.985)}to{opacity:1;transform:none}}
+  .menu[hidden]{display:none}
+  .menu-head{padding:7px 8px 8px}
+  .menu-eyebrow{font-size:10.5px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+  .menu-title{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+  .menu button{display:grid;grid-template-columns:42px minmax(0,1fr) 20px;align-items:center;gap:12px;width:100%;
+    text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:11px;
+    font:inherit;color:var(--text);cursor:pointer;transition:background .14s ease,border-color .14s ease,transform .14s ease}
+  .menu button:hover,.menu button:focus-visible{background:var(--panel2);border-color:var(--line);outline:none;transform:translateY(-1px)}
+  .menu-icon{width:42px;height:42px;padding:10px;border-radius:11px;display:grid;place-items:center}
+  .menu-icon.new-app{color:var(--warn-fg);background:var(--warn-bg)}
+  .menu-icon.license{color:var(--ok-fg);background:var(--ok-bg)}
+  .menu-copy{min-width:0}
+  .menu-label{display:block;font-size:14px;font-weight:700;line-height:1.25}
+  .menu .menu-sub{display:block;font-size:12px;font-weight:400;line-height:1.4;color:var(--muted);margin-top:3px}
+  .menu-meta{display:inline-flex;margin-top:7px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;
+    font-size:10.5px;font-weight:650;color:var(--muted);line-height:1.4}
+  .menu-arrow{font-size:18px;color:var(--muted);transition:transform .14s ease,color .14s ease}
+  .menu button:hover .menu-arrow,.menu button:focus-visible .menu-arrow{color:var(--accent);transform:translateX(2px)}
+
+  .req-modal{max-width:760px}
+  .pa-sec{margin:0 0 18px}.pa-sec h3{font-size:14px;font-weight:700;margin:0 0 6px}
+  .pa-line{font-size:14px;line-height:1.6;overflow-wrap:anywhere}.pa-k{font-weight:600}.pa-none{color:var(--muted)}
+  .pa-note{display:grid;gap:6px;margin-top:4px}.pa-note label{font-weight:600;font-size:13.5px}.pa-note textarea{min-height:80px}.pa-note[hidden]{display:none}
+  .pa-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .pa-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;
+    border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:13.5px}
+  .pa-banner.yes{border-color:rgba(34,160,90,.45)}.pa-banner.no{border-color:rgba(210,70,70,.45)}
+  .pa-chip.yes{color:#1f8f4e}.pa-chip.no{color:#c43c3c}
+  .form-section{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+  .form-section:first-of-type{margin-top:6px;padding-top:0;border-top:none}
+  .form-section > h3{margin:0 0 2px;font-size:15px;font-weight:650}
+  .form-section > .section-note{margin:0;font-size:12.5px;color:var(--muted)}
+  .field-note{font-size:12px;color:var(--muted);margin:-1px 0 5px}
+  .req-required{color:var(--no-fg)}
+
+  /* Entity picker search in modal forms */
+  .entity-picker-search{width:100%;padding:8px 12px;margin-bottom:8px;font-size:14px;color:var(--text);
+    background:var(--bg);border:1px solid var(--line);border-radius:9px;box-sizing:border-box;outline:none}
+  .entity-picker-search:focus{border-color:var(--accent);background:var(--panel2)}
+
+  /* Checkbox / radio groups. Each option can carry a muted one-line explanation.
+     Scoped under .modal .form-grid so they outrank the generic label/input rules there —
+     those set every label to a block caption and every input to width:100%. */
+  .opt-group{display:flex;flex-direction:column;gap:8px;margin-top:7px}
+  .opt-inline{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+  .modal .form-grid .opt{display:flex;gap:9px;align-items:flex-start;margin:0;
+    font-size:14px;font-weight:400;color:var(--text);text-transform:none;letter-spacing:normal;cursor:pointer;
+    padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+  .modal .form-grid .opt:hover{border-color:var(--accent)}
+  .modal .form-grid .opt input{width:auto;margin:2px 0 0;padding:0;flex:0 0 auto;
+    background:none;border:none;border-radius:0;accent-color:var(--accent)}
+  .modal .form-grid .opt .opt-text{min-width:0}
+  .modal .form-grid .opt .hint{display:block;font-size:12px;color:var(--muted);margin-top:3px;font-weight:400}
+  .modal .form-grid .opt-inline .opt{flex:0 1 auto}
+  .modal .form-grid input[readonly]{color:var(--muted);background:var(--chip);cursor:default}
+  /* 43 entities won't fit inline, so the picker scrolls inside a fixed-height well. */
+  .modal .form-grid .opt-scroll{max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;
+    margin-top:7px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+  .modal .form-grid .opt.compact{padding:6px 10px;font-size:13.5px}
+  /* One card for the whole picker, laid out like the pricing editor's table: search on top, then
+     Selected and Not selected as headed sections of plain rows divided by lines. */
+  .entity-card{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:10px 12px 6px;margin-top:2px}
+  .entity-groups{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+  .entity-group{font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+  .entity-group span{margin-left:6px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .entity-group:hover{border-color:var(--accent)}
+  .entity-group[aria-pressed="true"]{background:var(--appr-bg);color:var(--appr-fg);border-color:transparent}
+  .entity-group[aria-pressed="true"] span{color:inherit}
+  .modal .form-grid .entity-card .entity-picker-search{margin:0 0 4px}
+  .entity-box-k{font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-weight:600;color:var(--muted);
+    padding:10px 0 6px;border-bottom:1px solid var(--line)}
+  .entity-list{display:flex;flex-direction:column;overflow-y:auto}
+  .entity-list.entity-selected{max-height:150px}
+  .entity-list#entityPicker{max-height:210px}
+  .modal .form-grid .entity-list .opt{border:none;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 6px}
+  .modal .form-grid .entity-list .opt:last-child{border-bottom:none}
+  .modal .form-grid .entity-list .opt:hover{background:var(--chip);border-color:var(--line)}
+  .entity-list.entity-selected.none-picked::before{content:'No entity selected yet. Tick one below.';font-size:13px;color:var(--muted);padding:8px 6px}
+

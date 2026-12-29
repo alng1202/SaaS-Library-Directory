@@ -1,0 +1,77 @@
+# SaaS Directory — demo build
+
+A self-hosted catalog of the software a company uses: which apps are approved, who has them,
+what they cost, and the request/approval workflow around them. This copy runs entirely on your
+own computer with made-up sample data. It needs no cloud account, API keys or internet connection
+(except to load app icons and to read vendor websites when you use "Generate").
+
+## Run it
+
+You need **Node.js 22.13 or newer** (check with `node -v`; get it from nodejs.org).
+
+```bash
+npm install
+npm start
+```
+
+Then open **http://localhost:3000**. On a Mac you can instead double-click **`Start Demo.command`**.
+
+To use another port: `PORT=8080 npm start`.
+
+To show it on another device on the same Wi-Fi (a phone, a second laptop), open the
+"On your network" address the server prints when it starts, e.g. `http://192.168.1.20:3000`.
+Your computer may ask once whether to allow incoming connections for Node; say yes.
+
+## Switching users
+
+The bar at the top of the page simulates sign-in:
+
+| Button             | Signs in as                    | Sees                                              |
+|--------------------|--------------------------------|---------------------------------------------------|
+| Admin              | admin@northwind.example        | Directory plus the Admin view (dashboard, review queues, contracts, activity log, snapshots) |
+| End user           | priya.shah@northwind.example   | The directory, and request software / My requests |
+| Outsider (blocked) | visitor@example.com            | The access-denied screen                          |
+
+Any `@northwind.example` address you type is an end user. To make more admins, start the server with
+`DEMO_ADMINS=admin@northwind.example,jordan.lee@northwind.example npm start`.
+
+## Things to try
+
+- **Search and filter** the directory by category, entity, vendor folder and core business group.
+- **Request software** as the end user, then switch to Admin and approve or reject it in the queue.
+  The end user sees the decision on **My requests**.
+- **Add app** (Admin view): paste a vendor URL and press **Generate** to fill in the description,
+  category and pricing from the vendor's website.
+- **Snapshots** (Admin view): export the directory as Excel, CSV or PDF.
+- **Activity log**: every admin change is recorded.
+
+## What the demo replaces
+
+The production version runs on Google Cloud. In this build each cloud service is swapped for a
+local stand-in with the same interface, so the rest of the code is unchanged:
+
+| Production                     | Demo                                                         |
+|--------------------------------|--------------------------------------------------------------|
+| BigQuery                       | SQLite file `data/demo.db` (Node's built-in `node:sqlite`); `api/bigquery/bq-core.js` translates the BigQuery SQL |
+| Google sign-in + Google Groups | Simulated sign-in bar; roles by email (`api/auth/groups-core.js`) |
+| Google Admin directory         | A fixed list of fictional people (`api/auth/directory-core.js`) |
+| Gmail notifications            | Written to `data/outbox.log` and printed in the terminal     |
+| Cloud Storage (snapshots)      | Files under `data/storage/`                                  |
+| Google Sheets import, Slack, Jira | Not connected                                             |
+
+## Reset the sample data
+
+```bash
+npm run reset
+```
+
+This deletes `data/`. The next `npm start` rebuilds it from `api/bigquery/seed.js`, where you can
+change the sample apps, entities and requests.
+
+## Built with
+
+Plain Node.js (no framework) and vanilla JavaScript/CSS in the browser. `exceljs` and `pdfkit`
+create the export files; `playwright-core` optionally renders JavaScript-heavy pricing pages
+when Chrome is installed.
+
+All company names, people and email addresses in the sample data are fictional.

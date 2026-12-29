@@ -1,0 +1,75 @@
+  :root, :root[data-theme="dark"]{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212b; --line:#2a2f3a;
+    --text:#e7eaf0; --muted:#9aa3b2; --accent:#5b8cff; --accent2:#7dd3fc;
+    --chip:#262b36; --ok:#2fbf71; --no:#e0607e; --warn:#f0b860;
+    --header-bg:rgba(15,17,21,.92);
+    --ok-bg:rgba(47,191,113,.14); --ok-fg:#7ee0a6;
+    --no-bg:rgba(224,96,126,.14); --no-fg:#f0a3b4;
+    --warn-bg:rgba(240,184,96,.15); --warn-fg:#f0b860;
+    --appr-bg:rgba(91,140,255,.15); --appr-fg:#a9c5ff;
+    --icon-s:48%; --icon-bg-l:26%; --icon-fg-l:80%;
+    --radius:14px; --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --bg:#f4f6f9; --panel:#ffffff; --panel2:#ffffff; --line:#e1e5ec;
+    --text:#1a1d24; --muted:#5c6675; --accent:#3b6ef5; --accent2:#1d63d4;
+    --chip:#eef1f6; --ok:#1f9d57; --no:#d23b5e; --warn:#b9791a;
+    --header-bg:rgba(244,246,249,.92);
+    --ok-bg:#dff3e8; --ok-fg:#157a40;
+    --no-bg:#fde2e9; --no-fg:#b62e4f;
+    --warn-bg:#f8eccf; --warn-fg:#8a5e10;
+    --appr-bg:#e3ecff; --appr-fg:#1f4fa8;
+    --icon-s:52%; --icon-bg-l:91%; --icon-fg-l:34%;
+    --shadow:0 6px 24px rgba(40,50,70,.14);
+  }
+  /* Modern browsers crossfade two compositor snapshots instead of repainting every card at every
+     animation frame. CSS animations are sampled at the display's native refresh rate, so this
+     stays fluid on 120/144Hz panels as well as 60Hz ones. */
+  ::view-transition{pointer-events:none}
+  ::view-transition-group(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}
+  ::view-transition-old(root){animation:theme-fade-out .42s cubic-bezier(.22,.61,.36,1) both}
+  ::view-transition-new(root){animation:theme-fade-in .42s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes theme-fade-out{from{opacity:1}to{opacity:0}}
+  @keyframes theme-fade-in{from{opacity:0}to{opacity:1}}
+
+  /* Fallback for browsers without View Transitions. The class exists only while a user/system
+     toggle is in progress, so normal hover animations and the initial render are unaffected. */
+  html.theme-changing,html.theme-changing body,html.theme-changing body *,
+  html.theme-changing body *::before,html.theme-changing body *::after{
+    transition-property:background-color,color,border-color,box-shadow,fill,stroke!important;
+    transition-duration:.42s!important;
+    transition-timing-function:cubic-bezier(.22,.61,.36,1)!important;
+  }
+  @media (prefers-reduced-motion:reduce){
+    ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
+    html.theme-changing,html.theme-changing body,html.theme-changing body *,
+    html.theme-changing body *::before,html.theme-changing body *::after{transition:none!important}
+  }
+  html{overflow-y:scroll;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--muted) var(--panel)}
+  html::-webkit-scrollbar{width:12px}
+  html::-webkit-scrollbar-track{background:var(--panel);border-left:1px solid var(--line)}
+  html::-webkit-scrollbar-thumb{background:var(--muted);border:3px solid var(--panel);border-radius:99px}
+  html::-webkit-scrollbar-thumb:hover{background:var(--text)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.5;}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{position:sticky;top:0;z-index:20;background:var(--header-bg);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .head-inner{padding:18px 20px 24px;display:flex;flex-direction:column;gap:14px;max-width:1200px;margin:0 auto;}
+  .title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  h1{font-size:22px;margin:0;font-weight:650;letter-spacing:.2px}
+  .count{color:var(--muted);font-size:14px}
+  .src{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .src .dot{width:8px;height:8px;border-radius:50%;background:var(--no)}
+  .src.live .dot{background:var(--ok)}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:8px 13px;font-size:13.5px;font-weight:550;cursor:pointer}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:none;border:1px solid var(--line);color:var(--muted)}
+  .btn.ghost:hover{color:var(--text);border-color:var(--accent)}
+  /* A ghost button that toggles a panel open (the admin dashboard) shows that it is on, so the
+     open panel and the control that opened it read as one thing. */
+  .btn.ghost.on{color:var(--text);border-color:var(--accent);background:rgba(91,140,255,.12)}
+  .icon-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:9px 12px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .icon-btn:hover{color:var(--text);border-color:var(--accent)}

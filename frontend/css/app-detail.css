@@ -1,0 +1,111 @@
+  /* App detail: facts on the left, the Pricing card on the right */
+  /* Two separate boxes with a gap between: the main app box (header, close button, fields, footer)
+     and the Pricing box. The .modal itself becomes a bare grid so each child draws its own box. */
+  .modal.has-pricing{max-width:1040px;background:none;border:none;border-radius:0;box-shadow:none;
+    display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+  .detail-main{min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+  .modal:not(.has-pricing)>.detail-main{background:none;border:none;border-radius:0;box-shadow:none}  /* end-user view: the .modal already draws the box */
+  .pricing-card{position:sticky;top:0;border:1px solid var(--line);border-radius:18px;background:var(--panel2);box-shadow:var(--shadow);padding:20px 20px 16px}
+  .pc-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .pc-head h3{margin:0 auto 0 0;font-size:15px}
+  .pc-badge{font-size:11.5px;padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--muted);font-weight:600;white-space:nowrap}
+  .pc-badge.ok{background:var(--ok-bg);color:var(--ok-fg)}
+  .pc-badge.warn{background:var(--warn-bg);color:var(--warn-fg)}
+  .pc-table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  .pc-table th,.pc-table td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  .pc-table thead th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;padding-top:0}
+  .pc-table thead th:first-child,.pc-table th[scope=row]{text-align:left}
+  .pc-table th[scope=row]{font-weight:600;padding-right:8px}
+  .pc-table tbody tr:last-child>*{border-bottom:none}
+  .pc-table .pc-ent-row>*{background:var(--chip)}
+  .pc-table .pc-group th{padding:14px 4px 6px;text-align:left;font-size:12px;font-weight:700;color:var(--accent2);letter-spacing:.2px;border-bottom:1px solid var(--line)}
+  .pc-table .pc-group:first-child th{padding-top:4px}
+  .pc-table .pc-ent-row>:first-child{border-radius:8px 0 0 8px}.pc-table .pc-ent-row>:last-child{border-radius:0 8px 8px 0}
+  .pc-sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px;line-height:1.35}
+  .pc-from{font-size:11.5px;color:var(--muted);font-weight:400}
+  .pc-free{color:var(--ok-fg);font-weight:600}
+  .pc-contact{color:var(--muted)}
+  .pc-enterprise{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--chip);font-size:13.5px}
+  .pc-ent-k{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700;margin-bottom:2px}
+  .pc-msg{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .pc-foot{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+  /* API usage rates (AI apps): per-model token prices in their own card under the Pricing card */
+  .pc-stack{position:sticky;top:0;display:flex;flex-direction:column;gap:16px;min-width:0}
+  .pc-stack>.pricing-card{position:static}
+  .usage-card,.contract-card{border:1px solid var(--line);border-radius:18px;background:var(--panel2);box-shadow:var(--shadow);padding:20px 20px 16px}
+  /* Northwind contract: its own box above Pricing. Amber once the term is over. */
+  .contract-card.expired{border-color:var(--warn);background:var(--warn-bg)}
+  /* Contract status picker (admin): every app has a contract, on file or not, or is a subscription. */
+  .cs-card .pc-sub{display:block}
+  .cs-sub-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 10px;margin-top:8px}
+  .cs-sub-fields label{display:block;margin:6px 0 4px;font-size:12px;font-weight:600}
+  .cs-sub-fields input{width:100%;min-width:0}
+  .contract-card>.pc-contract{margin:0;padding:0;border:0;background:none}
+  .contract-card .pc-contract-top{margin-bottom:6px}
+  .contract-card .pc-contract-top h3{margin:0;font-size:15px}
+  .pc-unit{font-size:11.5px;color:var(--muted);font-weight:600}
+  .pc-rates{font-size:13px}
+  .pc-rates th[scope=row]{font-weight:600}
+  .pc-rates td{white-space:nowrap}
+  .pc-none{color:var(--muted)}
+  .pc-model{display:block;margin-bottom:2px}
+  .pc-variant{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+  .pc-rates tr.pc-first>*{border-bottom:none;padding-bottom:3px}
+  .pc-rates tr.pc-cont>*{padding-top:3px}
+  .pc-rates tr.pc-cont:has(+tr.pc-cont)>*{border-bottom:none;padding-bottom:3px}
+  .pc-rates tr.pc-first td{vertical-align:bottom}
+  .domain-move{display:grid;gap:6px;color:var(--text);background:var(--warn-bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;line-height:1.45}
+  .domain-move-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .pc-legacy{margin-top:8px;font-size:13px}
+  .pc-legacy summary{cursor:pointer;color:var(--accent2);font-weight:600;font-size:12.5px;padding:4px 0}
+  .pc-legacy[open] summary{margin-bottom:4px}
+  .pc-meters{margin:12px 0 0;display:grid;gap:4px;font-size:13px}
+  .pc-meters>div{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:8px;background:var(--chip)}
+  .pc-meters dt{font-weight:600}
+  .pc-meters dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+  .pc-meters dd span{color:var(--muted);font-size:12px}
+  .pc-notes{margin:10px 0 0;padding-left:16px;font-size:12px;color:var(--muted);line-height:1.45}
+  .pc-notes li+li{margin-top:2px}
+  /* Core business view (the switch above the search): the list, grouped. */
+  .core-head{display:flex;align-items:center;gap:10px;margin:18px 0 4px}
+  .core-head:first-child{margin-top:0}
+  .core-num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;
+    font-size:12.5px;font-weight:700;color:#fff;background:var(--core)}
+  /* Group colour on the badge only: the text stays --text so it reads in both themes. */
+  .core-head h2{margin:0;font-size:16px;font-weight:700;color:var(--text)}
+  .core-head .core-n{font-size:12.5px;color:var(--muted)}
+  .pc-reason{margin:0 0 12px;padding:9px 11px;border-radius:9px;font-size:13px;line-height:1.45;
+    background:var(--warn-bg);border:1px solid rgba(240,180,60,.35);color:var(--text)}
+  /* Update pricing review: saved vs the vendor's site now, with what changed marked. */
+  .pc-review td{font-size:12.5px;vertical-align:top;line-height:1.5}
+  .pc-review th[scope=row]{width:34%}
+  /* Two readings side by side need room: the Pricing column widens while the review is open, and
+     each price (month-to-month, billed annually, per year) gets a line of its own. */
+  .modal.has-pricing.reviewing{max-width:1240px;grid-template-columns:minmax(0,1fr) 580px}
+  @media(min-width:821px) and (max-width:1100px){.modal.has-pricing.reviewing{grid-template-columns:minmax(0,1fr) minmax(380px,52%)}}
+  @media(max-width:820px){.modal.has-pricing.reviewing{grid-template-columns:1fr}}
+  .pc-review tr.rv-same td{color:var(--muted)}
+  .pc-review tr.rv-changed td:last-child,.pc-review tr.rv-added td:last-child{font-weight:650}
+  .pc-review tr.rv-removed td:last-child{color:var(--muted)}
+  .pc-review tr.rv-removed td:nth-child(2){text-decoration:line-through}
+  .rv-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;
+    background:var(--warn-bg);color:var(--warn-fg);vertical-align:1px}
+  .pc-actions{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pc-sub.pc-ok{color:var(--ok-fg);font-weight:600}   /* "No new updates" after a re-check */
+  .pc-actions .pc-sub{display:inline;margin:0}
+  /* Northwind's own contract price, above the vendor's public list. Amber once the term is over. */
+  .pc-contract{margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+  .pc-contract.expired{border-color:var(--warn);background:var(--warn-bg)}
+  .pc-contract-price{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+  .pc-contract .pc-sub{font-variant-numeric:tabular-nums}
+  .pc-contract .flag{margin-top:8px;white-space:normal}
+  /* minmax(0,1fr), not 1fr: a date input won't shrink below ~150px on its own, so plain 1fr
+     tracks grew past the 300px Pricing box and the right-hand fields spilled over its edge. */
+  .pc-contract-form .form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+  .pc-contract-form input,.pc-contract-form textarea{width:100%;min-width:0}
+  .pc-contract-form textarea{font-family:inherit;font-size:13.5px;min-height:56px}
+  .pc-contract-form .form-grid>.pc-wide{grid-column:1/-1}
+  .pc-contract-form .form-grid label{margin-top:10px}
+  /* Contract section under the pricing editor in Edit App: its own block, divided off like a section. */
+  .pe-contract{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .pe-contract .pc-sub{margin:4px 0 10px}
