@@ -3,7 +3,29 @@
 A self-hosted catalog of the software a company uses: which apps are approved, who has them,
 what they cost, and the request/approval workflow around them. This copy runs entirely on your
 own computer with made-up sample data. It needs no cloud account, API keys or internet connection
-(except to load app icons and to read vendor websites when you use "Generate").
+(except to load app icons and to read vendor websites when you use "Generate" or "Import apps").
+
+## Screenshots
+
+### Import a list of apps
+
+Paste or upload a list of apps:
+
+![Import apps page with a list of eight apps pasted in](docs/screenshots/import-list.png)
+
+Each app is read in the background. A progress bar shows how many apps are done and how long is
+left:
+
+![Import in progress: 5 of 8 done, about 3 seconds left](docs/screenshots/import-progress.png)
+
+Then the results show each app's generated description, category and vendor, and how the apps
+were grouped by vendor:
+
+![Import finished: 7 apps added, Microsoft and Atlassian apps grouped into vendor folders](docs/screenshots/import-results.png)
+
+In the directory, the imported apps sit in their vendor's folder with the apps already there:
+
+![The Microsoft vendor folder in the directory, with the imported Outlook and Microsoft Teams next to GitHub and Microsoft 365](docs/screenshots/directory-vendor-folder.png)
 
 ## Run it
 
@@ -124,7 +146,7 @@ demo passwords; don't reuse real ones there.
 
 ## Importing a list of apps
 
-Sign in as the admin and open **Import apps** in the sidebar. Put one app on each line. A website
+Sign in as the admin and open **Import apps** in the sidebar ([screenshots](#import-a-list-of-apps)). Put one app on each line. A website
 after a comma is optional:
 
 ```

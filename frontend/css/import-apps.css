@@ -9,7 +9,7 @@
   .imp-file{cursor:pointer}
   .imp-hint{font-size:12.5px;color:var(--muted)}
   .imp-options label{font-size:13px;font-weight:600}
-  .imp-options select{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+  .imp-options select{width:auto;max-width:none;min-width:max-content;padding:7px 28px 7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
   .imp-notes{margin:14px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
   .imp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
   .imp-progress-head,.imp-progress-foot{display:flex;justify-content:space-between;gap:12px;font-size:13px}
